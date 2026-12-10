@@ -1,29 +1,17 @@
-
 <?php
 
 require_once __DIR__ . '/config/auth.php';
 
-// Menghapus seluruh data session
-$_SESSION = [];
+// Logout hanya melalui POST dengan token CSRF
+wajibPostCsrf('index.php');
 
-// Menghapus cookie session dari browser
-if (ini_get('session.use_cookies')) {
-    $parameter = session_get_cookie_params();
+// Menghapus seluruh data session & cookie
+hapusSession();
 
-    setcookie(
-        session_name(),
-        '',
-        time() - 42000,
-        $parameter['path'],
-        $parameter['domain'],
-        $parameter['secure'],
-        $parameter['httponly']
-    );
-}
+// Session baru untuk pesan perpisahan
+session_start();
+session_regenerate_id(true);
+setFlash('success', 'Anda telah keluar.');
 
-// Mengakhiri session
-session_destroy();
-
-// Kembali ke halaman login
-header('Location: login.php');
+header('Location: ' . url('login.php'));
 exit;

@@ -1,4 +1,3 @@
-
 <?php
 
 $host = '127.0.0.1';
@@ -18,6 +17,9 @@ try {
             PDO::ATTR_EMULATE_PREPARES => false
         ]
     );
+
+    // Menyamakan zona waktu MySQL dengan PHP (WIB)
+    $pdo->exec("SET time_zone = '+07:00'");
 
 } catch (PDOException $e) {
     error_log($e->getMessage());

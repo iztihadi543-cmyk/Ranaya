@@ -3,80 +3,63 @@
 require_once __DIR__ . '/config/auth.php';
 
 // Jika sudah login, arahkan sesuai peran
-if (isset($_SESSION['pengguna'])) {
-    $peran = $_SESSION['pengguna']['peran'];
-
-    if ($peran === 'penyewa') {
-        header('Location: penyewa/dashboard.php');
-    } else {
-        header('Location: admin/dashboard.php');
-    }
-
-    exit;
+if (penggunaLogin()) {
+    arahkanSesuaiPeran($_SESSION['pengguna']['peran']);
 }
 
-// Mengambil pesan login
-$pesan = $_SESSION['pesan_login'] ?? null;
-
-unset($_SESSION['pesan_login']);
+$emailLama = $_SESSION['old_email'] ?? '';
+unset($_SESSION['old_email']);
 
 ?>
-
 <!DOCTYPE html>
 <html lang="id">
-
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Login - Ranaya Outdoor</title>
+    <title>Masuk | Ranaya Outdoor</title>
+    <meta name="description" content="Masuk ke akun Ranaya Outdoor untuk menyewa perlengkapan outdoor.">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0&display=block" rel="stylesheet">
+    <link rel="stylesheet" href="<?= url('assets/css/app.css') ?>">
 </head>
-
 <body>
+<div class="auth-wrap">
+    <div class="auth-side" style="background-image:url('<?= url('assets/images/auth.jpg') ?>')">
+        <div>
+            <span class="hero-pill">Basecamp Ranaya</span>
+            <h2>Perlengkapan siap, petualangan tinggal berangkat.</h2>
+            <p>Pesan online, bayar via QRIS atau transfer, lalu ambil alat di basecamp.</p>
+        </div>
+    </div>
+    <div class="auth-main">
+        <div class="auth-box">
+            <a href="<?= url('index.php') ?>" class="brand">
+                <span class="brand-mark"><span class="material-symbols-outlined">landscape</span></span>
+                Ranaya<span class="accent">Outdoor</span>
+            </a>
+            <h1>Selamat datang kembali</h1>
+            <p class="muted mb-3">Masuk untuk melanjutkan penyewaan perlengkapan outdoor.</p>
 
-    <h1>Login Ranaya Outdoor</h1>
+            <?= tampilFlash() ?>
 
-    <p>Silakan masuk untuk melanjutkan penyewaan perlengkapan outdoor.</p>
+            <form action="proses/login.php" method="POST" novalidate>
+                <?= csrfField() ?>
+                <div class="form-group">
+                    <label for="email">Email</label>
+                    <input class="input" type="email" id="email" name="email" maxlength="80" value="<?= e($emailLama) ?>" placeholder="nama@email.com" required autofocus>
+                </div>
+                <div class="form-group">
+                    <label for="password">Password</label>
+                    <input class="input" type="password" id="password" name="password" placeholder="••••••••" required>
+                </div>
+                <button type="submit" class="btn btn-primary btn-block btn-lg" id="btn-login">Masuk</button>
+            </form>
 
-    <?php if ($pesan): ?>
-        <p style="color: red;">
-            <?= htmlspecialchars($pesan) ?>
-        </p>
-    <?php endif; ?>
-
-    <form action="proses/login.php" method="POST">
-
-        <label for="email">Email</label><br>
-
-        <input
-            type="email"
-            id="email"
-            name="email"
-            maxlength="80"
-            required
-        >
-
-        <br><br>
-
-        <label for="password">Password</label><br>
-
-        <input
-            type="password"
-            id="password"
-            name="password"
-            required
-        >
-
-        <br><br>
-
-        <button type="submit">Login</button>
-
-    </form>
-
-    <p>
-        Belum memiliki akun?
-        <a href="register.php">Daftar sekarang</a>
-    </p>
-
+            <p class="mt-3 text-center muted">
+                Belum memiliki akun? <a href="register.php" class="fw-bold">Daftar sekarang</a>
+            </p>
+        </div>
+    </div>
+</div>
 </body>
-
 </html>

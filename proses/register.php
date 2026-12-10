@@ -1,15 +1,9 @@
-
 <?php
 
-session_start();
+require_once __DIR__ . '/../config/auth.php';
 
-require_once __DIR__ . '/../config/database.php';
-
-// Memastikan formulir dikirim menggunakan POST
-if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
-    header('Location: ../register.php');
-    exit;
-}
+// Memastikan formulir dikirim menggunakan POST + CSRF
+wajibPostCsrf('register.php');
 
 // Mengambil dan membersihkan input
 $nama = trim($_POST['nama'] ?? '');
@@ -21,15 +15,14 @@ $konfirmasiPassword = $_POST['konfirmasi_password'] ?? '';
 // Fungsi untuk mengirim pesan dan kembali ke registrasi
 function gagalRegister($pesan)
 {
-    $_SESSION['pesan_register'] = $pesan;
-    $_SESSION['jenis_pesan'] = 'error';
-
-    header('Location: ../register.php');
-    exit;
+    global $nama, $email, $noTelepon;
+    setFlash('error', $pesan);
+    $_SESSION['old_register'] = ['nama' => $nama, 'email' => $email, 'no_telepon' => $noTelepon];
+    redirect('register.php');
 }
 
 // Validasi nama
-if ($nama === '' || strlen($nama) > 50) {
+if ($nama === '' || mb_strlen($nama) > 50) {
     gagalRegister('Nama wajib diisi dan maksimal 50 karakter.');
 }
 
@@ -39,8 +32,8 @@ if (!filter_var($email, FILTER_VALIDATE_EMAIL) || strlen($email) > 80) {
 }
 
 // Validasi nomor telepon
-if (!preg_match('/^[0-9+]{10,20}$/', $noTelepon)) {
-    gagalRegister('Nomor telepon harus berisi 10-20 digit atau tanda +.');
+if (!preg_match('/^\+?[0-9]{10,19}$/', $noTelepon)) {
+    gagalRegister('Nomor telepon harus berisi 10-20 digit (boleh diawali +).');
 }
 
 // Validasi password
@@ -56,12 +49,7 @@ if ($password !== $konfirmasiPassword) {
 try {
 
     // Memeriksa apakah email sudah digunakan
-    $queryEmail = "SELECT id_pengguna
-                   FROM pengguna
-                   WHERE email = :email
-                   LIMIT 1";
-
-    $stmtEmail = $pdo->prepare($queryEmail);
+    $stmtEmail = $pdo->prepare("SELECT id_pengguna FROM pengguna WHERE email = :email LIMIT 1");
     $stmtEmail->execute([':email' => $email]);
 
     if ($stmtEmail->fetch()) {
@@ -69,62 +57,29 @@ try {
     }
 
     // Memeriksa apakah nomor telepon sudah digunakan
-    $queryTelepon = "SELECT id_pengguna
-                     FROM pengguna
-                     WHERE no_telepon = :telepon
-                     LIMIT 1";
-
-    $stmtTelepon = $pdo->prepare($queryTelepon);
+    $stmtTelepon = $pdo->prepare("SELECT id_pengguna FROM pengguna WHERE no_telepon = :telepon LIMIT 1");
     $stmtTelepon->execute([':telepon' => $noTelepon]);
 
     if ($stmtTelepon->fetch()) {
         gagalRegister('Nomor telepon sudah terdaftar.');
     }
 
-    // Membuat ID pengguna sepanjang 32 karakter
-    $idPengguna = bin2hex(random_bytes(16));
-
-    // Mengamankan password
-    $passwordHash = password_hash($password, PASSWORD_DEFAULT);
-
-    // Menyimpan pengguna baru
-    $queryInsert = "INSERT INTO pengguna
-                    (
-                        id_pengguna,
-                        nama,
-                        email,
-                        no_telepon,
-                        password,
-                        peran,
-                        status_akun
-                    )
-                    VALUES
-                    (
-                        :id,
-                        :nama,
-                        :email,
-                        :telepon,
-                        :password,
-                        'penyewa',
-                        'aktif'
-                    )";
-
-    $stmtInsert = $pdo->prepare($queryInsert);
+    // Menyimpan pengguna baru — peran SELALU 'penyewa' (tidak dari input)
+    $stmtInsert = $pdo->prepare("INSERT INTO pengguna
+                    (id_pengguna, nama, email, no_telepon, password, peran, status_akun)
+                    VALUES (:id, :nama, :email, :telepon, :password, 'penyewa', 'aktif')");
 
     $stmtInsert->execute([
-        ':id' => $idPengguna,
+        ':id' => buatId(),
         ':nama' => $nama,
         ':email' => $email,
         ':telepon' => $noTelepon,
-        ':password' => $passwordHash
+        ':password' => password_hash($password, PASSWORD_DEFAULT)
     ]);
 
-    // Menyimpan pesan keberhasilan
-    $_SESSION['pesan_register'] = 'Pendaftaran berhasil! Silakan login.';
-    $_SESSION['jenis_pesan'] = 'success';
-
-    header('Location: ../register.php');
-    exit;
+    setFlash('success', 'Pendaftaran berhasil! Silakan masuk.');
+    $_SESSION['old_email'] = $email;
+    redirect('login.php');
 
 } catch (PDOException $e) {
 

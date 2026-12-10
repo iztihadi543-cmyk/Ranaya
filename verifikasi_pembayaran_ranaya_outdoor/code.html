@@ -1,0 +1,592 @@
+<!DOCTYPE html>
+
+<html lang="id"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0" name="viewport"/><meta content="web_dashboard" name="shell-type"/><title>Ranaya Outdoor - Panel Manajemen Operasional</title><link href="https://fonts.googleapis.com" rel="preconnect"/><link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Plus+Jakarta+Sans:wght@600;700;800&amp;display=swap" rel="stylesheet"/><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/><style>@layer base{html,body{margin:0;padding:0;}body{overscroll-behavior:none;}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}</style><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config={"darkMode":"class","theme":{"extend":{"colors":{"tertiary-container":"#582d00","on-tertiary":"#ffffff","on-surface":"#1b1c17","on-primary-fixed-variant":"#274e43","on-primary-container":"#82aa9d","surface-variant":"#e4e3db","on-tertiary-container":"#df8f48","surface":"#fbf9f1","on-secondary-fixed":"#002117","primary-fixed":"#c1ecdd","on-primary":"#ffffff","surface-container-highest":"#e4e3db","on-tertiary-fixed-variant":"#6d3900","on-primary-fixed":"#002019","on-secondary":"#ffffff","surface-container-high":"#eae8e0","tertiary-fixed":"#ffdcc2","surface-container":"#f0eee6","on-secondary-container":"#3c6e5d","surface-tint":"#3f665a","on-error-container":"#93000a","secondary":"#356857","secondary-container":"#b8eed8","error-container":"#ffdad6","surface-container-low":"#f6f4ec","surface-dim":"#dcdad2","tertiary-fixed-dim":"#ffb77c","on-tertiary-fixed":"#2e1500","secondary-fixed-dim":"#9dd2bd","outline-variant":"#c0c8c4","secondary-fixed":"#b8eed8","outline":"#717975","background":"#fbf9f1","inverse-primary":"#a6cfc1","primary-container":"#173f35","inverse-surface":"#30312c","on-surface-variant":"#414845","primary":"#002920","on-background":"#1b1c17","surface-container-lowest":"#ffffff","inverse-on-surface":"#f3f1e9","primary-fixed-dim":"#a6cfc1","on-error":"#ffffff","on-secondary-fixed-variant":"#1b4f40","tertiary":"#391b00","surface-bright":"#fbf9f1","error":"#ba1a1a"},"borderRadius":{"DEFAULT":"0.25rem","lg":"0.5rem","xl":"0.75rem","full":"9999px"},"spacing":{"margin-mobile":"1rem","space-sm":"0.5rem","gutter":"1.5rem","gutter-mobile":"1rem","space-xs":"0.25rem","space-xl":"2.5rem","space-md":"1rem","margin":"2.5rem","space-lg":"1.5rem"},"fontFamily":{"title-sm":["Inter"],"label-md":["Inter"],"body-lg":["Inter"],"display":["Plus Jakarta Sans"],"display-mobile":["Plus Jakarta Sans"],"headline-lg-mobile":["Plus Jakarta Sans"],"currency-lg":["Plus Jakarta Sans"],"headline-sm":["Plus Jakarta Sans"],"title-md":["Inter"],"currency-md":["Inter"],"label-lg":["Inter"],"label-sm":["Inter"],"headline-md":["Plus Jakarta Sans"],"title-lg":["Plus Jakarta Sans"],"body-md":["Inter"],"body-sm":["Inter"],"headline-lg":["Plus Jakarta Sans"]},"fontSize":{"title-sm":["14px",{"lineHeight":"20px","fontWeight":"600"}],"label-md":["12px",{"lineHeight":"16px","letterSpacing":"0.02em","fontWeight":"600"}],"body-lg":["16px",{"lineHeight":"26px","fontWeight":"400"}],"display":["48px",{"lineHeight":"56px","letterSpacing":"-0.02em","fontWeight":"800"}],"display-mobile":["32px",{"lineHeight":"40px","letterSpacing":"-0.02em","fontWeight":"800"}],"headline-lg-mobile":["26px",{"lineHeight":"34px","letterSpacing":"-0.015em","fontWeight":"700"}],"currency-lg":["22px",{"lineHeight":"28px","fontWeight":"700"}],"headline-sm":["20px",{"lineHeight":"28px","fontWeight":"600"}],"title-md":["16px",{"lineHeight":"22px","fontWeight":"600"}],"currency-md":["16px",{"lineHeight":"22px","fontWeight":"700"}],"label-lg":["14px",{"lineHeight":"20px","letterSpacing":"0.01em","fontWeight":"500"}],"label-sm":["11px",{"lineHeight":"14px","letterSpacing":"0.04em","fontWeight":"600"}],"headline-md":["24px",{"lineHeight":"32px","letterSpacing":"-0.01em","fontWeight":"600"}],"title-lg":["18px",{"lineHeight":"24px","fontWeight":"600"}],"body-md":["14px",{"lineHeight":"22px","fontWeight":"400"}],"body-sm":["12px",{"lineHeight":"18px","fontWeight":"400"}],"headline-lg":["36px",{"lineHeight":"44px","letterSpacing":"-0.015em","fontWeight":"700"}]}}}}</script></head><body class="bg-surface font-body-md text-body-md text-on-surface antialiased"><aside class="fixed left-0 top-0 h-full w-64 bg-surface-container-low z-50 flex flex-col pt-space-md pb-space-lg shadow-[0_1px_8px_rgba(23,63,53,0.04)]"><div class="px-space-md mb-space-lg flex items-center gap-space-sm"><img alt="Ranaya Outdoor Logo" class="h-8 w-auto object-contain" src="https://lh3.googleusercontent.com/aida/ALJJyrBIaGGIo9nGYKWopP3WnT5eAGXQ_GuLwJ13cwsBXU5PkgByNxBkvTA5xdqzOo9TEQh3nu9z6RvAGT6M6wgmI5_nbpKy0-psf1lQuVwM8MK-ULXsysZBGDWmnCMBNfjj8qnbB4SBTFtN6FCgC9LDCyS16R1X_jMv0DRS5jl2Zkbhq_LlR5rggpx4Ool-i1-e6V0f0sHbXaUwLjHuPdvHrdSoolS2lFT8vIqgB5BBFLk"/><div class="flex flex-col"><span class="font-title-md text-title-md text-primary tracking-tight leading-tight">Ranaya<span class="text-on-tertiary-container">Ops</span></span><span class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider">Basecamp Console</span></div></div><nav class="flex-1 px-space-sm flex flex-col gap-1 overflow-y-auto" data-active-classes="bg-primary-container text-on-primary font-bold"><a class="flex items-center gap-space-sm px-space-md py-2.5 rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors font-label-lg text-label-lg" data-path="dashboard-operasional" href="#"><span class="material-symbols-outlined text-[20px]">grid_view</span>Dashboard Operasional</a><a class="flex items-center gap-space-sm px-space-md py-2.5 rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors font-label-lg text-label-lg" data-path="kelola-produk" href="#"><span class="material-symbols-outlined text-[20px]">category</span>Kelola Produk</a><a class="flex items-center gap-space-sm px-space-md py-2.5 rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors font-label-lg text-label-lg" data-path="unit-alat-dan-fisik" href="#"><span class="material-symbols-outlined text-[20px]">inventory_2</span>Unit Alat &amp; Fisik</a><a class="flex items-center gap-space-sm px-space-md py-2.5 rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors font-label-lg text-label-lg" data-path="pesanan-dan-booking" href="#"><span class="material-symbols-outlined text-[20px]">receipt_long</span>Pesanan &amp; Booking</a><a aria-current="page" class="flex items-center justify-between px-space-md py-2.5 rounded-lg transition-colors bg-primary-container text-on-primary font-bold" data-path="verifikasi-pembayaran" href="#"><div class="flex items-center gap-space-sm"><span class="material-symbols-outlined text-[20px]">verified</span><span>Verifikasi Bayar</span></div><span class="bg-tertiary-container text-on-tertiary font-label-sm text-label-sm px-2 py-0.5 rounded-full font-bold">5</span></a><a class="flex items-center gap-space-sm px-space-md py-2.5 rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors font-label-lg text-label-lg" data-path="pengambilan-pickup" href="#"><span class="material-symbols-outlined text-[20px]">outbox</span>Pengambilan (Pickup)</a><a class="flex items-center gap-space-sm px-space-md py-2.5 rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors font-label-lg text-label-lg" data-path="pengembalian-return-denda" href="#"><span class="material-symbols-outlined text-[20px]">move_to_inbox</span>Pengembalian &amp; Denda</a><a class="flex items-center gap-space-sm px-space-md py-2.5 rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors font-label-lg text-label-lg" data-path="pembatalan-dan-refund" href="#"><span class="material-symbols-outlined text-[20px]">assignment_return</span>Pembatalan &amp; Refund</a><div class="my-2 mx-space-md border-t border-outline-variant/30"></div><a class="flex items-center gap-space-sm px-space-md py-2.5 rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors font-label-lg text-label-lg" data-path="pengaturan" href="#"><span class="material-symbols-outlined text-[20px]">settings</span>Pengaturan</a></nav><div class="px-space-md pt-space-sm"><a class="flex items-center gap-space-xs text-secondary font-label-md text-label-md hover:underline" data-path="beranda" href="#"><span class="material-symbols-outlined text-[16px]">open_in_new</span>Lihat Web Toko</a></div></aside><div class="pl-64"><header class="fixed top-0 left-64 right-0 h-16 bg-surface/90 backdrop-blur-xl shadow-[0_1px_8px_rgba(23,63,53,0.04)] z-40 flex items-center justify-between px-space-lg"><div class="flex items-center gap-space-md"><div class="relative flex items-center"><span class="material-symbols-outlined absolute left-3 text-on-surface-variant text-[20px]">search</span><input class="bg-surface-container-lowest text-on-surface font-body-sm text-body-sm pl-10 pr-space-md py-2 rounded-lg w-80 focus:outline-none focus:ring-2 focus:ring-secondary/40 shadow-sm" placeholder="Cari kode booking, serial alat, nama penyewa..." type="text"/></div></div><div class="flex items-center gap-space-md"><div class="flex items-center gap-2 px-3 py-1 rounded-full bg-secondary-container/50 text-on-secondary-fixed"><span class="w-2 h-2 rounded-full bg-secondary animate-pulse"></span><span class="font-label-sm text-label-sm font-semibold">Toko Buka (08:00 - 21:00)</span></div><button class="relative p-1 text-on-surface-variant hover:text-on-surface transition-colors"><span class="material-symbols-outlined text-[22px]">notifications</span><span class="absolute top-0 right-0 w-2 h-2 rounded-full bg-error"></span></button><div class="flex items-center gap-space-sm pl-space-xs"><img alt="Profile" class="w-8 h-8 rounded-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCIJFdq7ST7UqOEIKXZiYfbUjNAP2T5TNSHFyfPMcE8VeY5X2QbZHrWPM0eEfOpjyBoe2-xxXBpQJgOVbtaaoU5C4a5leu2O4OagOIn1TiPI5XgX7FPtQIo3wgV19efoa_QhbAwoDmUUlwqk1tvwLru5k7Yupy-R6vwght0OSrhJTa282F1jrpo5E38i1fvKBAHuK99RnY1lg-ITIoMRAXHNWNy1BciQE_ezgY-5bU"/><div class="flex flex-col text-left"><span class="font-title-sm text-title-sm text-primary leading-tight">Rian Hardiansyah</span><span class="font-label-sm text-label-sm text-on-surface-variant">Superadmin Ops</span></div></div></div></header><main class="relative pt-16 w-full min-h-screen bg-surface"><div class="flex flex-col w-full">
+<div class="p-space-lg flex flex-col gap-space-lg max-w-[1600px] mx-auto w-full">
+<!-- Top Header & Breadcrumb / Quick Stats -->
+<div class="flex flex-col lg:flex-row lg:items-end justify-between gap-space-md pb-space-xs">
+<div class="flex flex-col">
+<div class="flex items-center gap-2 mb-1">
+<span class="px-2.5 py-0.5 rounded-full bg-tertiary-container/15 text-tertiary-container font-label-sm text-label-sm uppercase tracking-wider font-bold">
+            Verifikasi Finansial Basecamp
+          </span>
+<span class="text-on-surface-variant font-label-sm text-label-sm">• Mutasi BCA &amp; QRIS Terhubung</span>
+</div>
+<h1 class="font-headline-lg text-headline-lg text-primary tracking-tight">Verifikasi Pembayaran Manual</h1>
+<p class="font-body-md text-body-md text-on-surface-variant mt-1">Periksa bukti transfer bank dan QRIS pelanggan sebelum pesanan disiapkan dan diambil.</p>
+</div>
+<!-- Quick Operational Metrics Banner -->
+<div class="flex items-center gap-3">
+<div class="bg-surface-container-lowest px-4 py-2.5 rounded-xl shadow-sm flex items-center gap-3">
+<div class="w-9 h-9 rounded-lg bg-surface-container flex items-center justify-center text-primary">
+<span class="material-symbols-outlined text-[20px]">account_balance</span>
+</div>
+<div class="flex flex-col">
+<span class="font-label-sm text-label-sm text-on-surface-variant">BCA Saldo Masuk Hari Ini</span>
+<span class="font-currency-md text-currency-md text-primary">Rp 4.820.000</span>
+</div>
+</div>
+<div class="bg-surface-container-lowest px-4 py-2.5 rounded-xl shadow-sm flex items-center gap-3">
+<div class="w-9 h-9 rounded-lg bg-secondary-container/60 flex items-center justify-center text-secondary">
+<span class="material-symbols-outlined text-[20px]">speed</span>
+</div>
+<div class="flex flex-col">
+<span class="font-label-sm text-label-sm text-on-surface-variant">Rata-rata Waktu Verif</span>
+<span class="font-currency-md text-currency-md text-secondary">4.2 Menit</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Filter Tabs & Real-Time Search Bar -->
+<div class="flex flex-col md:flex-row items-stretch md:items-center justify-between gap-space-md">
+<!-- Tabs -->
+<div class="flex items-center gap-2 p-1.5 bg-surface-container-high rounded-xl overflow-x-auto">
+<button class="flex items-center gap-2 px-4 py-2 rounded-lg bg-primary-container text-on-primary font-label-lg text-label-lg shadow-sm transition-all">
+<span>Semua Menunggu</span>
+<span class="bg-on-tertiary-container text-primary font-bold text-label-sm px-2 py-0.5 rounded-full">5</span>
+</button>
+<button class="flex items-center gap-2 px-4 py-2 rounded-lg text-on-surface-variant hover:text-on-surface hover:bg-surface-container font-label-lg text-label-lg transition-colors">
+<span>Disetujui Hari Ini</span>
+<span class="bg-surface-container-highest text-on-surface font-semibold text-label-sm px-2 py-0.5 rounded-full">12</span>
+</button>
+<button class="flex items-center gap-2 px-4 py-2 rounded-lg text-on-surface-variant hover:text-on-surface hover:bg-surface-container font-label-lg text-label-lg transition-colors">
+<span>Ditolak / Bukti Tidak Sesuai</span>
+<span class="bg-error-container text-on-error-container font-semibold text-label-sm px-2 py-0.5 rounded-full">2</span>
+</button>
+</div>
+<!-- Quick Search input within list -->
+<div class="relative min-w-[320px]">
+<span class="material-symbols-outlined absolute left-3.5 top-1/2 -translate-y-1/2 text-on-surface-variant text-[20px]">search</span>
+<input class="w-full bg-surface-container-lowest text-on-surface font-body-sm text-body-sm pl-11 pr-4 py-2.5 rounded-xl shadow-sm focus:outline-none focus:ring-2 focus:ring-secondary/40" placeholder="Cari No. Pesanan atau Nama Pelanggan..." type="text"/>
+</div>
+</div>
+<!-- Split Verification Workspace Layout -->
+<div class="grid grid-cols-1 xl:grid-cols-12 gap-space-lg items-start">
+<!-- LEFT PANEL: Master List of Pending Payments (4 cols) -->
+<div class="xl:col-span-4 flex flex-col gap-space-sm">
+<div class="flex items-center justify-between px-1">
+<span class="font-title-sm text-title-sm text-primary flex items-center gap-1.5">
+<span class="w-2 h-2 rounded-full bg-tertiary-container animate-pulse"></span>
+            Antrean Menunggu Respon (5)
+          </span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">Urutkan: Terlama</span>
+</div>
+<!-- Master Item 1 (Selected/Active Card) -->
+<div class="relative bg-surface-container-lowest p-space-md rounded-xl shadow-md cursor-pointer transition-all transform hover:-translate-y-0.5 bg-gradient-to-r from-secondary/10 via-surface-container-lowest to-surface-container-lowest">
+<div class="absolute left-0 top-3 bottom-3 w-1.5 bg-secondary rounded-r-full"></div>
+<div class="flex items-start justify-between gap-2 pl-2">
+<div class="flex flex-col">
+<div class="flex items-center gap-2">
+<span class="font-title-md text-title-md text-primary">#RN-20250524-0089</span>
+<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-tertiary-fixed text-on-tertiary-fixed font-label-sm text-label-sm">
+<span class="w-1.5 h-1.5 rounded-full bg-tertiary-container"></span>
+                  Menunggu
+                </span>
+</div>
+<span class="font-body-md text-body-md text-on-surface font-semibold mt-1">Dimas Aditya Pratama</span>
+</div>
+<div class="text-right">
+<span class="font-currency-md text-currency-md text-primary">Rp 225.000</span>
+<span class="block font-label-sm text-label-sm text-on-surface-variant">Manual Transfer</span>
+</div>
+</div>
+<div class="mt-3 pt-3 bg-surface-container-low/60 rounded-lg p-2 pl-3 flex items-center justify-between">
+<div class="flex items-center gap-2 text-on-surface-variant font-body-sm text-body-sm">
+<span class="material-symbols-outlined text-[18px] text-secondary">account_balance</span>
+<span class="font-medium text-on-surface">Bank BCA</span>
+</div>
+<div class="flex items-center gap-1 text-on-surface-variant font-label-sm text-label-sm">
+<span class="material-symbols-outlined text-[16px]">schedule</span>
+<span>24 Mei, 10:15 WIB</span>
+</div>
+</div>
+</div>
+<!-- Master Item 2 -->
+<div class="bg-surface-container-lowest p-space-md rounded-xl shadow-sm hover:shadow-md cursor-pointer transition-all">
+<div class="flex items-start justify-between gap-2">
+<div class="flex flex-col">
+<div class="flex items-center gap-2">
+<span class="font-title-md text-title-md text-primary">#RN-20250524-0091</span>
+<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-tertiary-fixed text-on-tertiary-fixed font-label-sm text-label-sm">
+<span class="w-1.5 h-1.5 rounded-full bg-tertiary-container"></span>
+                  Menunggu
+                </span>
+</div>
+<span class="font-body-md text-body-md text-on-surface font-semibold mt-1">Siti Nurhaliza</span>
+</div>
+<div class="text-right">
+<span class="font-currency-md text-currency-md text-primary">Rp 95.000</span>
+<span class="block font-label-sm text-label-sm text-on-surface-variant">QRIS Toko</span>
+</div>
+</div>
+<div class="mt-3 pt-3 bg-surface-container-low/40 rounded-lg p-2 flex items-center justify-between">
+<div class="flex items-center gap-2 text-on-surface-variant font-body-sm text-body-sm">
+<span class="material-symbols-outlined text-[18px] text-on-tertiary-container">qr_code_scanner</span>
+<span class="font-medium text-on-surface">QRIS Statis Basecamp</span>
+</div>
+<div class="flex items-center gap-1 text-on-surface-variant font-label-sm text-label-sm">
+<span class="material-symbols-outlined text-[16px]">schedule</span>
+<span>24 Mei, 10:02 WIB</span>
+</div>
+</div>
+</div>
+<!-- Master Item 3 -->
+<div class="bg-surface-container-lowest p-space-md rounded-xl shadow-sm hover:shadow-md cursor-pointer transition-all">
+<div class="flex items-start justify-between gap-2">
+<div class="flex flex-col">
+<div class="flex items-center gap-2">
+<span class="font-title-md text-title-md text-primary">#RN-20250524-0094</span>
+<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-tertiary-fixed text-on-tertiary-fixed font-label-sm text-label-sm">
+<span class="w-1.5 h-1.5 rounded-full bg-tertiary-container"></span>
+                  Menunggu
+                </span>
+</div>
+<span class="font-body-md text-body-md text-on-surface font-semibold mt-1">Kevin Bramantyo</span>
+</div>
+<div class="text-right">
+<span class="font-currency-md text-currency-md text-primary">Rp 450.000</span>
+<span class="block font-label-sm text-label-sm text-on-surface-variant">Manual Transfer</span>
+</div>
+</div>
+<div class="mt-3 pt-3 bg-surface-container-low/40 rounded-lg p-2 flex items-center justify-between">
+<div class="flex items-center gap-2 text-on-surface-variant font-body-sm text-body-sm">
+<span class="material-symbols-outlined text-[18px] text-primary">account_balance</span>
+<span class="font-medium text-on-surface">Bank Mandiri</span>
+</div>
+<div class="flex items-center gap-1 text-on-surface-variant font-label-sm text-label-sm">
+<span class="material-symbols-outlined text-[16px]">schedule</span>
+<span>24 Mei, 09:40 WIB</span>
+</div>
+</div>
+</div>
+<!-- Master Item 4 -->
+<div class="bg-surface-container-lowest p-space-md rounded-xl shadow-sm hover:shadow-md cursor-pointer transition-all">
+<div class="flex items-start justify-between gap-2">
+<div class="flex flex-col">
+<div class="flex items-center gap-2">
+<span class="font-title-md text-title-md text-primary">#RN-20250524-0096</span>
+<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-tertiary-fixed text-on-tertiary-fixed font-label-sm text-label-sm">
+<span class="w-1.5 h-1.5 rounded-full bg-tertiary-container"></span>
+                  Menunggu
+                </span>
+</div>
+<span class="font-body-md text-body-md text-on-surface font-semibold mt-1">Aulia Rahma</span>
+</div>
+<div class="text-right">
+<span class="font-currency-md text-currency-md text-primary">Rp 160.000</span>
+<span class="block font-label-sm text-label-sm text-on-surface-variant">Manual Transfer</span>
+</div>
+</div>
+<div class="mt-3 pt-3 bg-surface-container-low/40 rounded-lg p-2 flex items-center justify-between">
+<div class="flex items-center gap-2 text-on-surface-variant font-body-sm text-body-sm">
+<span class="material-symbols-outlined text-[18px] text-secondary">account_balance</span>
+<span class="font-medium text-on-surface">Bank BCA</span>
+</div>
+<div class="flex items-center gap-1 text-on-surface-variant font-label-sm text-label-sm">
+<span class="material-symbols-outlined text-[16px]">schedule</span>
+<span>24 Mei, 08:30 WIB</span>
+</div>
+</div>
+</div>
+<!-- Master Item 5 (Secondary) -->
+<div class="bg-surface-container-lowest p-space-md rounded-xl shadow-sm hover:shadow-md cursor-pointer opacity-75">
+<div class="flex items-start justify-between gap-2">
+<div>
+<span class="font-title-md text-title-md text-primary">#RN-20250524-0098</span>
+<span class="block font-body-md text-body-md text-on-surface font-semibold mt-1">Bambang Wicaksono</span>
+</div>
+<div class="text-right">
+<span class="font-currency-md text-currency-md text-primary">Rp 310.000</span>
+<span class="block font-label-sm text-label-sm text-on-surface-variant">QRIS Toko</span>
+</div>
+</div>
+</div>
+</div>
+<!-- RIGHT PANEL: Detailed Review & Comparison Workbench (8 cols) -->
+<div class="xl:col-span-8 flex flex-col gap-space-md bg-surface-container-lowest rounded-2xl p-space-lg shadow-sm">
+<!-- Workbench Order Header -->
+<div class="flex flex-col sm:flex-row sm:items-center justify-between gap-space-md pb-space-md bg-surface-container-low/50 -m-space-lg p-space-lg rounded-t-2xl">
+<div class="flex items-center gap-space-md">
+<div class="w-12 h-12 rounded-xl bg-primary text-on-primary flex items-center justify-center font-headline-sm text-headline-sm">
+              DA
+            </div>
+<div class="flex flex-col">
+<div class="flex items-center gap-2">
+<h2 class="font-headline-sm text-headline-sm text-primary tracking-tight">Pesanan #RN-20250524-0089</h2>
+<span class="px-2.5 py-0.5 rounded-full bg-secondary-container text-on-secondary-fixed font-label-sm text-label-sm font-semibold">
+                  Pickup: 25 Mei 2025 (Pagi)
+                </span>
+</div>
+<div class="flex items-center gap-space-sm font-body-sm text-body-sm text-on-surface-variant mt-0.5">
+<span class="font-medium text-on-surface">Dimas Aditya Pratama</span>
+<span>•</span>
+<span>0812-3456-7890</span>
+<span>•</span>
+<span class="text-secondary font-medium">Penyewa Terverifikasi (KTP Aktif)</span>
+</div>
+</div>
+</div>
+<div class="flex items-center gap-2">
+<a class="flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-surface-container-high hover:bg-surface-variant text-on-surface font-label-lg text-label-lg transition-colors shadow-sm" href="https://wa.me/6281234567890" target="_blank">
+<span class="material-symbols-outlined text-[18px] text-secondary">chat</span>
+              Hubungi via WhatsApp
+            </a>
+<button class="p-2 rounded-xl bg-surface-container-high hover:bg-surface-variant text-on-surface-variant hover:text-on-surface">
+<span class="material-symbols-outlined text-[20px]">more_vert</span>
+</button>
+</div>
+</div>
+<!-- 100% Match Diagnostic Banner -->
+<div class="mt-4 bg-secondary-container/40 p-space-md rounded-xl flex items-center justify-between gap-4">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-full bg-secondary text-on-secondary flex items-center justify-center">
+<span class="material-symbols-outlined text-[22px]">verified_user</span>
+</div>
+<div class="flex flex-col">
+<div class="flex items-center gap-2">
+<span class="font-title-sm text-title-sm text-on-secondary-fixed">Validasi Sistem Otomatis: Nominal &amp; Rekening Cocok 100%</span>
+<span class="bg-secondary text-on-secondary text-label-sm font-label-sm px-2 py-0.5 rounded-full font-bold">MATCH</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-secondary-container">
+                OCR mendeteksi nominal <span class="font-semibold">Rp 225.000</span> masuk ke rekening BCA <span class="font-semibold">892019281</span> atas nama Ranaya Outdoor Rental.
+              </p>
+</div>
+</div>
+<div class="hidden sm:flex flex-col items-end">
+<span class="font-label-sm text-label-sm text-on-secondary-container">Tingkat Akurasi AI</span>
+<span class="font-headline-sm text-headline-sm text-secondary">99.4%</span>
+</div>
+</div>
+<!-- Comparison Workbench: System Invoice vs Uploaded Slip -->
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-space-lg mt-2">
+<!-- SUB-COL LEFT: Rincian Tagihan Sistem (5 cols) -->
+<div class="lg:col-span-5 flex flex-col gap-space-md">
+<div class="flex items-center justify-between pb-1">
+<h3 class="font-title-md text-title-md text-primary flex items-center gap-2">
+<span class="material-symbols-outlined text-[20px] text-secondary">receipt</span>
+                Rincian Tagihan Sistem
+              </h3>
+<span class="font-label-sm text-label-sm text-on-surface-variant">ID: INV-89240</span>
+</div>
+<!-- Items Breakdown Card -->
+<div class="bg-surface-container-low p-space-md rounded-xl flex flex-col gap-space-sm">
+<!-- Item 1 -->
+<div class="flex items-start justify-between gap-2 pb-2">
+<div class="flex flex-col">
+<span class="font-title-sm text-title-sm text-on-surface">Tenda Eiger Guardian 4P</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">Durasi: 3 Hari (Rp 45.000/hari)</span>
+</div>
+<span class="font-title-sm text-title-sm text-primary">Rp 135.000</span>
+</div>
+<!-- Item 2 -->
+<div class="flex items-start justify-between gap-2 pb-2">
+<div class="flex flex-col">
+<span class="font-title-sm text-title-sm text-on-surface">Carrier Osprey Atmos 65L</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">Durasi: 3 Hari (Rp 50.000/hari)</span>
+</div>
+<span class="font-title-sm text-title-sm text-primary">Rp 150.000</span>
+</div>
+<!-- Discount -->
+<div class="flex items-center justify-between text-secondary pt-1">
+<div class="flex items-center gap-1 font-body-sm text-body-sm">
+<span class="material-symbols-outlined text-[16px]">sell</span>
+<span>Diskon Promo Kombo Pendaki</span>
+</div>
+<span class="font-title-sm text-title-sm text-secondary">-Rp 60.000</span>
+</div>
+<!-- Total Lockup -->
+<div class="mt-2 pt-3 bg-surface-container-lowest -mx-space-md -mb-space-md p-space-md rounded-b-xl flex items-center justify-between">
+<span class="font-title-md text-title-md text-primary">Total Tagihan Valid</span>
+<span class="font-currency-lg text-currency-lg text-secondary">Rp 225.000</span>
+</div>
+</div>
+<!-- Dest Bank Account Details (Registered in System) -->
+<div class="bg-surface-container-high/60 p-space-md rounded-xl flex flex-col gap-2">
+<span class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider">Rekening Tujuan Terdaftar</span>
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-2.5">
+<div class="w-8 h-8 rounded bg-primary-container text-on-primary flex items-center justify-center font-bold text-label-sm">
+                    BCA
+                  </div>
+<div class="flex flex-col">
+<span class="font-title-sm text-title-sm text-primary">892019281</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">a.n. Ranaya Outdoor Rental</span>
+</div>
+</div>
+<button class="p-1 text-secondary hover:text-primary" title="Salin No. Rekening">
+<span class="material-symbols-outlined text-[18px]">content_copy</span>
+</button>
+</div>
+</div>
+<!-- OCR Match Breakdown Table -->
+<div class="p-space-md bg-surface-container-low rounded-xl flex flex-col gap-2">
+<span class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider">Komparasi Data OCR</span>
+<div class="flex flex-col gap-1.5 font-body-sm text-body-sm">
+<div class="flex justify-between py-1 bg-surface-container-lowest/70 px-2.5 rounded-lg">
+<span class="text-on-surface-variant">Nama Pengirim:</span>
+<span class="font-medium text-on-surface">DIMAS ADITYA PRATAMA</span>
+</div>
+<div class="flex justify-between py-1 bg-surface-container-lowest/70 px-2.5 rounded-lg">
+<span class="text-on-surface-variant">Bank Tujuan:</span>
+<span class="font-medium text-secondary">BCA 892019281 (Cocok)</span>
+</div>
+<div class="flex justify-between py-1 bg-surface-container-lowest/70 px-2.5 rounded-lg">
+<span class="text-on-surface-variant">Nominal Tertera:</span>
+<span class="font-bold text-secondary">Rp 225.000,00</span>
+</div>
+<div class="flex justify-between py-1 bg-surface-container-lowest/70 px-2.5 rounded-lg">
+<span class="text-on-surface-variant">Waktu Transaksi:</span>
+<span class="font-medium text-on-surface">24/05/2025 10:14:22 WIB</span>
+</div>
+</div>
+</div>
+</div>
+<!-- SUB-COL CENTER/RIGHT: Pratinjau Bukti Pembayaran Pelanggan (7 cols) -->
+<div class="lg:col-span-7 flex flex-col gap-space-sm">
+<div class="flex items-center justify-between pb-1">
+<h3 class="font-title-md text-title-md text-primary flex items-center gap-2">
+<span class="material-symbols-outlined text-[20px] text-tertiary-container">image</span>
+                Pratinjau Bukti Transfer m-Banking
+              </h3>
+<!-- Image Tools -->
+<div class="flex items-center gap-1 bg-surface-container-high px-2 py-1 rounded-lg">
+<button class="p-1 hover:text-primary text-on-surface-variant transition-colors" id="zoom-in-btn" title="Perbesar">
+<span class="material-symbols-outlined text-[18px]">zoom_in</span>
+</button>
+<button class="p-1 hover:text-primary text-on-surface-variant transition-colors" id="zoom-out-btn" title="Perkecil">
+<span class="material-symbols-outlined text-[18px]">zoom_out</span>
+</button>
+<button class="p-1 hover:text-primary text-on-surface-variant transition-colors" id="rotate-btn" title="Putar Gambar">
+<span class="material-symbols-outlined text-[18px]">rotate_right</span>
+</button>
+<a class="p-1 hover:text-primary text-on-surface-variant transition-colors" href="#" title="Buka Gambar Asli">
+<span class="material-symbols-outlined text-[18px]">open_in_new</span>
+</a>
+</div>
+</div>
+<!-- Realistic m-Banking Slip Mockup Display Container -->
+<div class="relative bg-surface-container-highest/50 rounded-2xl p-4 flex items-center justify-center min-h-[460px] overflow-hidden group">
+<!-- Digital Transfer Slip Visual Card -->
+<div class="w-full max-w-[340px] bg-surface-container-lowest rounded-2xl shadow-xl overflow-hidden transform transition-all duration-300" id="receipt-preview-card">
+<!-- BCA Header Mock -->
+<div class="bg-primary-container p-4 text-on-primary flex items-center justify-between">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-[22px] text-secondary-fixed">check_circle</span>
+<span class="font-title-sm text-title-sm tracking-wide">m-Transfer Berhasil</span>
+</div>
+<span class="font-label-sm text-label-sm text-on-primary-container">BCA Mobile</span>
+</div>
+<!-- Receipt Body Content -->
+<div class="p-5 flex flex-col gap-3.5 bg-surface-container-lowest">
+<div class="text-center pb-2">
+<span class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider">Jumlah Transfer</span>
+<h4 class="font-currency-lg text-currency-lg text-primary mt-0.5">Rp 225.000,00</h4>
+</div>
+<div class="flex flex-col gap-2.5 text-body-sm font-body-sm">
+<div class="flex flex-col">
+<span class="font-label-sm text-label-sm text-on-surface-variant">Dari Rekening:</span>
+<span class="font-medium text-on-surface">5420199212 - DIMAS ADITYA PRATAMA</span>
+</div>
+<div class="flex flex-col">
+<span class="font-label-sm text-label-sm text-on-surface-variant">Ke Rekening:</span>
+<span class="font-semibold text-primary">892019281 (BCA)</span>
+<span class="font-medium text-on-surface">RANAYA OUTDOOR RENTAL</span>
+</div>
+<div class="flex flex-col">
+<span class="font-label-sm text-label-sm text-on-surface-variant">Tanggal / Waktu:</span>
+<span class="text-on-surface">24/05/2025 10:14:22 WIB</span>
+</div>
+<div class="flex flex-col">
+<span class="font-label-sm text-label-sm text-on-surface-variant">Nomor Referensi:</span>
+<span class="font-medium tracking-mono text-on-surface-variant">TRX-20250524-8849102</span>
+</div>
+<div class="flex flex-col">
+<span class="font-label-sm text-label-sm text-on-surface-variant">Berita / Catatan:</span>
+<span class="text-on-surface bg-surface-container-low px-2 py-1 rounded">Sewa Tenda &amp; Carrier Dimas</span>
+</div>
+</div>
+<!-- Security Hash stamp -->
+<div class="pt-3 text-center">
+<span class="font-label-sm text-label-sm text-on-surface-variant/80 tracking-widest text-[10px]">VERIFIED AUTH HASH: 9A81-CB30-410F</span>
+</div>
+</div>
+</div>
+<!-- Contextual Quick Action Floating Tooltip -->
+<div class="absolute bottom-4 left-4 right-4 bg-surface/90 backdrop-blur-md px-3 py-2 rounded-xl shadow-md flex items-center justify-between text-on-surface">
+<span class="font-label-sm text-label-sm flex items-center gap-1.5 text-secondary">
+<span class="material-symbols-outlined text-[16px]">fingerprint</span>
+                  Metadata Bukti: EXIF Bersih, File Asli dari Perangkat iOS
+                </span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">Ukuran: 1.2 MB</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Verification Action & Decision Workspace -->
+<div class="mt-4 pt-space-md bg-surface-container-low -mx-space-lg -mb-space-lg p-space-lg rounded-b-2xl flex flex-col gap-space-md">
+<!-- Admin Notes -->
+<div class="flex flex-col gap-1.5">
+<label class="font-label-lg text-label-lg text-primary flex items-center gap-1.5">
+<span class="material-symbols-outlined text-[18px] text-on-surface-variant">edit_note</span>
+              Catatan Admin Verifikator (Opsional)
+            </label>
+<input class="w-full bg-surface-container-lowest text-on-surface font-body-sm text-body-sm px-4 py-2.5 rounded-xl shadow-sm focus:outline-none focus:ring-2 focus:ring-secondary/40" placeholder="Misal: 'Bukti transfer BCA valid, dana masuk mutasi jam 10:15 WIB. Siap packing.'" type="text" value="Bukti transfer BCA valid, dana masuk mutasi perbankan. Siapkan unit Tenda Eiger 4P."/>
+</div>
+<!-- Bottom Action Buttons Strip -->
+<div class="flex flex-col sm:flex-row items-center justify-between gap-space-md pt-2">
+<!-- Destructive Action -->
+<button class="w-full sm:w-auto px-5 py-3 rounded-xl bg-error-container text-on-error-container hover:bg-error hover:text-on-error font-title-sm text-title-sm flex items-center justify-center gap-2 transition-all shadow-sm" id="btn-reject">
+<span class="material-symbols-outlined text-[20px]">cancel</span>
+              Tolak Pembayaran
+            </button>
+<!-- Secondary & Primary Approval Action -->
+<div class="flex flex-col sm:flex-row items-center gap-3 w-full sm:w-auto">
+<button class="w-full sm:w-auto px-5 py-3 rounded-xl bg-surface-container-highest text-on-surface hover:bg-surface-variant font-title-sm text-title-sm flex items-center justify-center gap-2 transition-colors">
+<span class="material-symbols-outlined text-[20px]">history</span>
+                Periksa Riwayat Mutasi
+              </button>
+<button class="w-full sm:w-auto px-6 py-3 rounded-xl bg-primary text-on-primary hover:bg-primary-container font-title-sm text-title-sm flex items-center justify-center gap-2 transition-all shadow-md transform hover:-translate-y-0.5" id="btn-approve">
+<span class="material-symbols-outlined text-[20px]">check_circle</span>
+                Setujui Pembayaran &amp; Ubah Status ke Menunggu Persiapan
+              </button>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Rejection Modal Backdrop (Hidden by default, toggled via JS) -->
+<div class="fixed inset-0 z-50 bg-primary/40 backdrop-blur-sm hidden items-center justify-center p-4" id="rejection-modal">
+<div class="bg-surface-container-lowest w-full max-w-lg rounded-2xl shadow-xl overflow-hidden flex flex-col p-space-lg">
+<div class="flex items-center justify-between pb-space-sm">
+<div class="flex items-center gap-2.5 text-error">
+<span class="material-symbols-outlined text-[26px]">report_problem</span>
+<h3 class="font-headline-sm text-headline-sm text-primary">Tolak Bukti Pembayaran</h3>
+</div>
+<button class="p-1 rounded-lg text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high" id="close-modal-btn">
+<span class="material-symbols-outlined text-[22px]">close</span>
+</button>
+</div>
+<p class="font-body-md text-body-md text-on-surface-variant mt-2">
+        Pilih alasan penolakan pembayaran untuk pesanan <strong class="text-on-surface">#RN-20250524-0089</strong>. Pesan otomatis akan dikirim ke WhatsApp pelanggan.
+      </p>
+<div class="flex flex-col gap-2.5 my-space-md">
+<label class="flex items-center gap-3 p-3 rounded-xl bg-surface-container-low hover:bg-surface-container cursor-pointer transition-colors">
+<input checked="" class="accent-secondary w-4 h-4" name="reject_reason" type="radio" value="nominal"/>
+<div class="flex flex-col">
+<span class="font-title-sm text-title-sm text-on-surface">Nominal Kurang / Tidak Sesuai</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">Jumlah yang ditransfer tidak cocok dengan invoice sistem.</span>
+</div>
+</label>
+<label class="flex items-center gap-3 p-3 rounded-xl bg-surface-container-low hover:bg-surface-container cursor-pointer transition-colors">
+<input class="accent-secondary w-4 h-4" name="reject_reason" type="radio" value="blur"/>
+<div class="flex flex-col">
+<span class="font-title-sm text-title-sm text-on-surface">Bukti Buram / Tidak Terbaca / Terpotong</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">Detail jam, nomor rekening tujuan, atau nominal tidak terlihat.</span>
+</div>
+</label>
+<label class="flex items-center gap-3 p-3 rounded-xl bg-surface-container-low hover:bg-surface-container cursor-pointer transition-colors">
+<input class="accent-secondary w-4 h-4" name="reject_reason" type="radio" value="fake"/>
+<div class="flex flex-col">
+<span class="font-title-sm text-title-sm text-on-surface">Indikasi Bukti Transfer Palsu / Edit Digital</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">Font atau tata letak struk tidak standar, mutasi tidak ada.</span>
+</div>
+</label>
+</div>
+<div class="flex flex-col gap-1.5 mb-space-md">
+<label class="font-label-sm text-label-sm text-on-surface-variant">Pesan Tambahan ke Pelanggan:</label>
+<textarea class="w-full bg-surface-container-low text-on-surface font-body-sm text-body-sm p-3 rounded-xl focus:outline-none focus:ring-2 focus:ring-secondary/40" placeholder="Tuliskan petunjuk agar pelanggan mengunggah ulang bukti yang valid..." rows="2"></textarea>
+</div>
+<div class="flex items-center justify-end gap-3 pt-2">
+<button class="px-4 py-2.5 rounded-xl text-on-surface-variant hover:bg-surface-container-high font-label-lg text-label-lg transition-colors" id="cancel-modal-btn">
+          Batal
+        </button>
+<button class="px-5 py-2.5 rounded-xl bg-error text-on-error hover:bg-on-error-container font-title-sm text-title-sm shadow-md transition-all">
+          Kirim Notifikasi Penolakan
+        </button>
+</div>
+</div>
+</div>
+<!-- Micro-interactions Script -->
+<script>
+    (function() {
+      // Zoom & Rotate Interaction for Receipt Preview
+      const previewCard = document.getElementById('receipt-preview-card');
+      const zoomInBtn = document.getElementById('zoom-in-btn');
+      const zoomOutBtn = document.getElementById('zoom-out-btn');
+      const rotateBtn = document.getElementById('rotate-btn');
+      
+      let scale = 1;
+      let rotation = 0;
+
+      if (zoomInBtn && previewCard) {
+        zoomInBtn.addEventListener('click', () => {
+          scale = Math.min(scale + 0.15, 1.45);
+          updateTransform();
+        });
+      }
+
+      if (zoomOutBtn && previewCard) {
+        zoomOutBtn.addEventListener('click', () => {
+          scale = Math.max(scale - 0.15, 0.85);
+          updateTransform();
+        });
+      }
+
+      if (rotateBtn && previewCard) {
+        rotateBtn.addEventListener('click', () => {
+          rotation = (rotation + 90) % 360;
+          updateTransform();
+        });
+      }
+
+      function updateTransform() {
+        previewCard.style.transform = `scale(${scale}) rotate(${rotation}deg)`;
+      }
+
+      // Rejection Modal toggle
+      const btnReject = document.getElementById('btn-reject');
+      const rejectionModal = document.getElementById('rejection-modal');
+      const closeModalBtn = document.getElementById('close-modal-btn');
+      const cancelModalBtn = document.getElementById('cancel-modal-btn');
+
+      if (btnReject && rejectionModal) {
+        btnReject.addEventListener('click', () => {
+          rejectionModal.classList.remove('hidden');
+          rejectionModal.classList.add('flex');
+        });
+      }
+
+      const hideModal = () => {
+        if (rejectionModal) {
+          rejectionModal.classList.remove('flex');
+          rejectionModal.classList.add('hidden');
+        }
+      };
+
+      if (closeModalBtn) closeModalBtn.addEventListener('click', hideModal);
+      if (cancelModalBtn) cancelModalBtn.addEventListener('click', hideModal);
+
+      // Approval Button feedback
+      const btnApprove = document.getElementById('btn-approve');
+      if (btnApprove) {
+        btnApprove.addEventListener('click', function() {
+          const originalText = this.innerHTML;
+          this.disabled = true;
+          this.innerHTML = `
+            <span class="material-symbols-outlined text-[20px] animate-spin">refresh</span>
+            Memproses Pemindahan Status...
+          `;
+          setTimeout(() => {
+            this.innerHTML = `
+              <span class="material-symbols-outlined text-[20px]">done_all</span>
+              Berhasil Disetujui &amp; Notifikasi Terkirim!
+            `;
+            this.classList.remove('bg-primary');
+            this.classList.add('bg-secondary');
+          }, 900);
+        });
+      }
+    })();
+  </script>
+</div></main></div></body></html>

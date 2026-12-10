@@ -1,218 +1,100 @@
 # RANAYA OUTDOOR
 
-**Sistem Informasi Penyewaan Perlengkapan Outdoor**
+**Sistem Manajemen Penyewaan Perlengkapan Outdoor (PHP Native & MySQL)**
 
-## 1. Deskripsi Proyek
+## 1. Deskripsi Sistem
 
-Ranaya Outdoor merupakan sistem informasi berbasis web yang dikembangkan untuk membantu proses pengelolaan penyewaan perlengkapan outdoor. Sistem ini dirancang untuk mempermudah pelanggan dalam melihat perlengkapan yang tersedia serta membantu pengelola dalam mengatur data barang, kategori, pesanan, dan pembayaran.
+Ranaya Outdoor adalah aplikasi web penyewaan perlengkapan outdoor & camping untuk satu usaha rental (single-business rental management system). Sistem ini menghubungkan pelanggan (penyewa) dan pengelola (admin & superadmin) dalam alur terpadu mulai dari penelusuran katalog, pemesanan, pembayaran manual, verifikasi admin, serah terima pengambilan, pengembalian & perhitungan denda, hingga pembatalan dan refund.
 
-Sistem ini dikembangkan untuk satu usaha penyewaan perlengkapan outdoor, bukan sebagai marketplace.
+## 2. Peran Pengguna
 
-## 2. Tujuan Pengembangan
-
-Tujuan pengembangan sistem Ranaya Outdoor adalah:
-
-- Mempermudah pelanggan dalam memperoleh informasi perlengkapan outdoor.
-- Mempermudah pengelolaan data barang dan kategori.
-- Membantu pengelola mengatur pesanan penyewaan.
-- Mendukung pencatatan pembayaran dan verifikasi secara manual.
-- Membantu pengelolaan unit barang dan kondisi perlengkapan.
-
-## 3. Teknologi yang Digunakan
-
-Teknologi yang digunakan dalam pengembangan sistem:
-
-| Teknologi | Kegunaan |
+| Peran | Hak Akses Utama |
 |---|---|
-| PHP Native | Pengembangan backend |
-| MySQL | Pengelolaan database |
-| HTML | Struktur halaman web |
-| CSS | Tampilan antarmuka |
-| JavaScript | Interaksi pada halaman web |
-| Laragon | Lingkungan pengembangan lokal |
-| phpMyAdmin | Pengelolaan database |
+| **Penyewa** | Mendaftar akun, melihat katalog & ketersediaan tanggal, mengelola keranjang, checkout, mengunggah bukti bayar (QRIS/transfer bank), memantau pesanan, mengajukan pembatalan, mengelola profil. |
+| **Admin** | Dashboard operasional, kelola kategori, produk, dan unit fisik, mengelola status pesanan, verifikasi pembayaran manual + alokasi unit, mencatat pengambilan & verifikasi identitas fisik, mencatat pengembalian & denda, memproses pembatalan & refund. |
+| **Superadmin** | Seluruh hak akses Admin ditambah ringkasan operasional/keuangan dan manajemen akun pengguna (membuat akun Admin/Superadmin, mengubah peran, mengaktifkan/menonaktifkan akun). |
 
-## 4. Struktur Folder
+## 3. Struktur Proyek
 
 ```text
 ranaya-outdoor/
-│
-├── config/
-│   ├── database.php
-│   └── auth.php
-│
-├── proses/
-│   ├── login.php
-│   ├── register.php
-│   ├── barang.php
-│   ├── kategori.php
-│   └── pesanan.php
-│
-├── admin/
-│   ├── dashboard.php
-│   ├── barang.php
-│   ├── kategori.php
-│   └── pesanan.php
-│
-├── penyewa/
-│   ├── dashboard.php
-│   ├── katalog.php
-│   ├── keranjang.php
-│   └── pesanan.php
-│
-├── assets/
-│   ├── css/
-│   ├── js/
-│   └── images/
-│
-├── index.php
-├── login.php
-├── register.php
-├── logout.php
-└── README.md
+├── admin/                  # Panel operasional Admin & Superadmin
+│   ├── dashboard.php       # Ringkasan inventaris, operasional, & superadmin
+│   ├── kategori.php        # CRUD kategori peralatan
+│   ├── barang.php          # CRUD produk + upload foto
+│   ├── unit.php            # Manajemen unit fisik & riwayat kondisi
+│   ├── pesanan.php         # Daftar & detail pesanan + tukar unit
+│   ├── pembayaran.php      # Antrean verifikasi pembayaran manual
+│   ├── pengambilan.php     # Checklist handover & verifikasi KTP fisik
+│   ├── pengembalian.php    # Inspeksi pengembalian & perhitungan denda
+│   ├── pembatalan.php      # Persetujuan pembatalan pesanan
+│   ├── refund.php          # Manajemen pengembalian dana (refund)
+│   ├── pengguna.php        # Manajemen akun & peran (khusus Superadmin)
+│   └── profil.php          # Profil & ubah password admin
+├── penyewa/                # Area publik & halaman khusus Penyewa
+│   ├── katalog.php         # Pencarian, filter kategori, cek stok tanggal
+│   ├── detail_barang.php   # Detail produk, kondisi unit, form booking
+│   ├── keranjang.php       # Keranjang sewa berbasis PHP Session
+│   ├── checkout.php        # Ringkasan checkout sebelum buat pesanan
+│   ├── pembayaran.php      # Info QRIS/Transfer + unggah bukti bayar
+│   ├── pesanan.php         # Riwayat, detail, & pembatalan pesanan
+│   ├── dashboard.php       # Dashboard penyewa + notifikasi
+│   └── profil.php          # Profil & ubah password penyewa
+├── proses/                 # Pemroses form POST (terproteksi CSRF & peran)
+├── config/                 # Konfigurasi aplikasi, PDO, autentikasi
+├── includes/               # Helper umum, logika inventaris, layout
+├── assets/                 # CSS, JS, gambar hero & QRIS
+├── uploads/                # Berkas gambar produk & bukti bayar (terproteksi)
+├── setup/                  # Skrip CLI untuk membuat superadmin & seed awal
+├── tests/                  # Skrip uji alur sistem (CLI)
+├── berkas.php              # Endpoint terotorisasi untuk melihat bukti bayar
+├── index.php               # Beranda publik Ranaya Outdoor
+├── login.php               # Halaman masuk
+├── register.php            # Halaman pendaftaran penyewa
+└── logout.php              # Keluar (POST + CSRF)
 ```
 
-## 5. Persyaratan Sistem
+## 4. Instalasi & Konfigurasi di Laragon
 
-Sebelum menjalankan proyek, pastikan perangkat telah memiliki:
-
-- Windows 10 atau Windows 11.
-- Laragon.
-- PHP.
-- MySQL.
-- Browser seperti Google Chrome atau Mozilla Firefox.
-- Editor kode seperti Visual Studio Code.
-
-## 6. Cara Instalasi dan Menjalankan Sistem
-
-### A. Menyiapkan Proyek
-
-1. Pastikan Laragon sudah terinstal.
-2. Letakkan folder `ranaya-outdoor` di dalam direktori:
-
-   ```text
-   C:\laragon\www\
+1. Letakkan proyek di `C:\laragon\www\ranaya-outdoor`.
+2. Jalankan Laragon (**Start All**) agar Apache dan MySQL 8.0 aktif.
+3. Pastikan database `ranaya_outdoor` sudah dibuat dan 12 tabelnya ter-import.
+4. Periksa koneksi database di `config/database.php`:
+   - Host: `127.0.0.1`, Port: `3306`, Database: `ranaya_outdoor`, Username: `root`, Password: `""`.
+5. Sesuaikan informasi rekening bank, path gambar QRIS (`GAMBAR_QRIS`), alamat basecamp, dan konstanta aturan bisnis di `config/app.php`.
+6. Untuk membuat akun Superadmin, Admin, dan data katalog awal via terminal:
+   ```bash
+   php setup/seed_awal.php
+   ```
+   Atau untuk membuat superadmin baru secara terpisah:
+   ```bash
+   php setup/buat_superadmin.php "Nama Superadmin" email@domain.com 08123456789 PasswordKuat123
    ```
 
-3. Pastikan struktur folder proyek sudah sesuai.
+### Akun Awal (dari `setup/seed_awal.php`)
 
-### B. Menjalankan Laragon
+- **Superadmin**: `superadmin@ranaya.id` / `RanayaSuper123`
+- **Admin**: `admin@ranaya.id` / `RanayaAdmin123`
 
-1. Buka aplikasi Laragon.
-2. Klik tombol **Start All**.
-3. Pastikan Apache dan MySQL berjalan.
+> Segera ubah password akun bawaan melalui menu **Profil Saya** setelah login di lingkungan produksi.
 
-### C. Menyiapkan Database
+## 5. Aturan Bisnis Utama
 
-1. Buka browser.
-2. Akses phpMyAdmin melalui:
+- **Durasi sewa**: dihitung dari selisih tanggal mulai dan tanggal selesai (contoh: 10–13 = 3 hari).
+- **Batas pembayaran**: 15 menit sejak pesanan dibuat (`BATAS_BAYAR_MENIT`). Pesanan yang lewat batas otomatis berstatus `kedaluwarsa`.
+- **Metode pembayaran**: hanya `QRIS` dan `transfer_bank`, diverifikasi manual oleh admin.
+- **Alokasi unit fisik**: ketersediaan dihitung per unit fisik (`unit_barang`) dan ditahan (`alokasi_unit`) hanya setelah pembayaran disetujui admin menggunakan transaksi database dan penguncian baris (`FOR UPDATE`).
+- **Denda keterlambatan**: Rp10.000 per unit fisik per jam (`TARIF_DENDA_PER_JAM`) setelah batas jam kembali (`JAM_BATAS_KEMBALI = 21:00`), dengan pembulatan ke atas untuk keterlambatan sebagian jam.
+- **Kondisi unit kembali**: unit yang dikembalikan dalam kondisi `rusak` atau `perlu_perawatan` otomatis berstatus `perawatan` dan tidak ditawarkan kepada penyewa.
+- **Pembatalan & Refund**: pesanan berbayar yang dibatalkan sebelum pengambilan dikenakan potongan refund 20% (`PERSEN_POTONGAN_REFUND`).
 
-   ```text
-   http://localhost/phpmyadmin
+## 6. Menjalankan Pengujian
+
+1. Cek sintaks seluruh file PHP:
+   ```powershell
+   Get-ChildItem -Recurse -Filter *.php | ForEach-Object { php -l $_.FullName }
    ```
-
-3. Buat database dengan nama:
-
-   ```text
-   ranaya_outdoor
+2. Jalankan pengujian integrasi alur bisnis terhadap database MySQL (via CLI):
+   ```bash
+   php tests/uji_sistem.php
    ```
-
-4. Import file SQL database Ranaya Outdoor yang telah disiapkan.
-5. Pastikan tabel berhasil dibuat.
-
-### D. Konfigurasi Database
-
-Buka file:
-
-```text
-config/database.php
-```
-
-Sesuaikan konfigurasi koneksi database dengan pengaturan MySQL pada perangkat:
-
-```php
-$host = '127.0.0.1';
-$port = '3306';
-$dbname = 'ranaya_outdoor';
-$username = 'root';
-$password = '';
-```
-
-Jika username, password, atau port MySQL berbeda, sesuaikan nilainya.
-
-### E. Menjalankan Website
-
-Buka browser dan akses:
-
-```text
-http://localhost/ranaya-outdoor/
-```
-
-Untuk membuka halaman login:
-
-```text
-http://localhost/ranaya-outdoor/login.php
-```
-
-Untuk membuka halaman registrasi:
-
-```text
-http://localhost/ranaya-outdoor/register.php
-```
-
-## 7. Hak Akses Pengguna
-
-Sistem menggunakan tiga jenis peran pengguna:
-
-| Peran | Hak Akses |
-|---|---|
-| Penyewa | Mengakses fitur penyewaan perlengkapan outdoor |
-| Admin | Mengelola operasional penyewaan |
-| Superadmin | Memiliki peran pengelolaan dengan hak akses lebih tinggi |
-
-Pembagian hak akses dilakukan berdasarkan nilai `peran` pada tabel `pengguna`.
-
-## 8. Gambaran Database
-
-Database yang digunakan bernama `ranaya_outdoor`.
-
-Database terdiri dari 12 tabel utama:
-
-1. `pengguna` – Menyimpan data pengguna.
-2. `kategori` – Menyimpan kategori perlengkapan.
-3. `barang` – Menyimpan informasi barang.
-4. `unit_barang` – Menyimpan data setiap unit barang.
-5. `pesanan` – Menyimpan transaksi penyewaan.
-6. `detail_pesanan` – Menyimpan rincian barang dalam pesanan.
-7. `alokasi_unit` – Mengelola alokasi unit barang.
-8. `pembayaran` – Menyimpan informasi pembayaran.
-9. `pembatalan` – Menyimpan pengajuan pembatalan pesanan.
-10. `refund` – Menyimpan informasi pengembalian dana.
-11. `pengambilan` – Mencatat proses pengambilan barang.
-12. `pengembalian` – Mencatat proses pengembalian barang.
-
-## 9. Ketentuan Sistem
-
-Beberapa ketentuan bisnis yang diterapkan dalam perancangan sistem:
-
-- Metode pembayaran menggunakan QRIS dan transfer bank.
-- Pembayaran diverifikasi secara manual oleh admin.
-- Bukti pembayaran diunggah oleh penyewa.
-- Batas waktu pembayaran adalah 15 menit.
-- Satu pesanan dapat berisi beberapa jenis barang.
-- Durasi penyewaan dihitung berdasarkan selisih tanggal mulai dan tanggal selesai.
-- Pemeriksaan identitas dilakukan oleh admin ketika pengambilan barang.
-- Denda keterlambatan dirancang sebesar Rp10.000 per unit per jam, dengan pembulatan ke atas untuk keterlambatan sebagian jam.
-
-
-## 10. Pengembang
-
-**Proyek:** Ranaya Outdoor  
-**Jenis Aplikasi:** Sistem Informasi Penyewaan Perlengkapan Outdoor  
-**Platform:** Website  
-**Backend:** PHP Native  
-**Database:** MySQL
-
----
-
-*Ranaya Outdoor dikembangkan sebagai sistem informasi untuk mendukung pengelolaan

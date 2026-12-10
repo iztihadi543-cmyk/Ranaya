@@ -1,8 +1,8 @@
-
-
 <?php
 
+require_once __DIR__ . '/app.php';
 require_once __DIR__ . '/database.php';
+require_once __DIR__ . '/../includes/fungsi.php';
 
 /*
 |--------------------------------------------------------------------------
@@ -38,6 +38,33 @@ function penggunaLogin()
 
 /*
 |--------------------------------------------------------------------------
+| Menghapus Session Sepenuhnya
+|--------------------------------------------------------------------------
+*/
+
+function hapusSession()
+{
+    $_SESSION = [];
+
+    if (ini_get('session.use_cookies')) {
+        $params = session_get_cookie_params();
+
+        setcookie(
+            session_name(),
+            '',
+            time() - 42000,
+            $params['path'],
+            $params['domain'],
+            $params['secure'],
+            $params['httponly']
+        );
+    }
+
+    session_destroy();
+}
+
+/*
+|--------------------------------------------------------------------------
 | Memeriksa Status Login dan Akun
 |--------------------------------------------------------------------------
 */
@@ -47,14 +74,14 @@ function wajibLogin()
     $pengguna = penggunaLogin();
 
     if (!$pengguna) {
-        header('Location: ../login.php');
-        exit;
+        setFlash('error', 'Silakan login terlebih dahulu.');
+        redirect('login.php');
     }
 
     try {
         global $pdo;
 
-        $query = "SELECT id_pengguna, nama, email, peran, status_akun
+        $query = "SELECT id_pengguna, nama, email, no_telepon, peran, status_akun
                   FROM pengguna
                   WHERE id_pengguna = :id
                   LIMIT 1";
@@ -68,26 +95,10 @@ function wajibLogin()
         $data = $stmt->fetch();
 
         if (!$data || $data['status_akun'] !== 'aktif') {
-            $_SESSION = [];
-
-            if (ini_get('session.use_cookies')) {
-                $params = session_get_cookie_params();
-
-                setcookie(
-                    session_name(),
-                    '',
-                    time() - 42000,
-                    $params['path'],
-                    $params['domain'],
-                    $params['secure'],
-                    $params['httponly']
-                );
-            }
-
-            session_destroy();
-
-            header('Location: ../login.php');
-            exit;
+            hapusSession();
+            session_start();
+            setFlash('error', 'Akun Anda tidak aktif. Hubungi admin.');
+            redirect('login.php');
         }
 
         // Memperbarui data session
@@ -115,7 +126,8 @@ function wajibPeran(...$peranDiizinkan)
 
     if (!in_array($pengguna['peran'], $peranDiizinkan, true)) {
         http_response_code(403);
-        die('Akses ditolak. Anda tidak memiliki izin.');
+        require ROOT_PATH . '/includes/403.php';
+        exit;
     }
 
     return $pengguna;
@@ -132,18 +144,16 @@ function arahkanSesuaiPeran($peran)
     switch ($peran) {
 
         case 'penyewa':
-            header('Location: penyewa/dashboard.php');
+            redirect('penyewa/dashboard.php');
             break;
 
         case 'admin':
         case 'superadmin':
-            header('Location: admin/dashboard.php');
+            redirect('admin/dashboard.php');
             break;
 
         default:
-            header('Location: login.php');
+            redirect('login.php');
             break;
     }
-
-    exit;
 }
