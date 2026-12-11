@@ -1,19 +1,29 @@
 <?php
 /*
-|--------------------------------------------------------------------------
-| Logika Inventaris & Pesanan
-|--------------------------------------------------------------------------
-| Stok dihitung dari unit fisik (unit_barang) dikurangi unit yang memiliki
-| alokasi 'ditahan' / 'aktif' pada rentang tanggal yang beririsan.
-| Rentang bersifat inklusif: unit yang selesai tgl 13 belum bisa dipakai
-| pesanan yang mulai tgl 13 (aman terhadap keterlambatan).
-| Alokasi 'aktif' yang telat dikembalikan dianggap terpakai hingga hari ini.
+|==========================================================================
+| [POIN 1: KONSEP BASIS DATA LANJUTAN] & [POIN 4: EKSEKUSI QUERY LANJUTAN]
+|==========================================================================
+| File ini berisi inti logika inventaris berbasis unit fisik:
+|   1. Stok Dinamis  : tidak disimpan sebagai angka statis di tabel barang,
+|      melainkan dihitung dari unit_barang layak dikurangi alokasi_unit
+|      yang beririsan pada rentang tanggal sewa.
+|   2. Concurrency   : memakai penguncian baris (FOR UPDATE) di dalam
+|      transaksi agar 2 pesanan tidak merebut unit fisik yang sama.
+|   3. Anti-Deadlock : baris tabel barang selalu dikunci dalam urutan ID
+|      yang konsisten (ORDER BY d.id_barang).
+|   4. Lazy Expire   : pesanan melewati 15 menit otomatis kedaluwarsa.
+|
+| Catatan irisan tanggal (inklusif): unit yang selesai tgl 13 belum bisa
+| dipakai pesanan yang mulai tgl 13 (aman terhadap keterlambatan).
+| Alokasi 'aktif' yang telat kembali dianggap terpakai hingga CURDATE().
 */
 
-/** Kondisi SQL unit yang layak disewakan. */
+// [1] Kondisi SQL: hanya unit berkondisi 'baik' yang layak disewakan
+//     (unit 'rusak' / 'perlu_perawatan' / 'nonaktif' otomatis tidak dihitung)
 const SQL_UNIT_LAYAK = "u.kondisi = 'baik' AND u.status_unit IN ('tersedia','disewa')";
 
-/** Subquery: unit sedang terpakai pada rentang (:selesai, :mulai). */
+// [2] [POIN 4: CORRELATED SUBQUERY + MULTI-TABLE JOIN + CASE WHEN + GREATEST]
+//     Mengecek apakah sebuah unit (u.id_unit) sedang dipakai pada rentang (:mulai .. :selesai)
 const SQL_UNIT_TERPAKAI = "EXISTS (
     SELECT 1 FROM alokasi_unit a
     JOIN detail_pesanan d ON d.id_detail_pesanan = a.id_detail_pesanan
@@ -26,18 +36,24 @@ const SQL_UNIT_TERPAKAI = "EXISTS (
                 ELSE p.tanggal_selesai END) >= :mulai
 )";
 
-/** Jumlah unit tersedia untuk satu barang pada rentang tanggal. */
+/**
+ * [3] [POIN 1 & 3] Menghitung jumlah unit tersedia untuk 1 barang pada rentang tanggal.
+ *     Dipakai di Katalog Penyewa, Keranjang, dan Checkout untuk menampilkan stok real-time.
+ */
 function jumlahTersedia(PDO $pdo, $idBarang, $mulai, $selesai)
 {
+    // Unit layak AND NOT sedang terpakai di rentang tanggal tersebut
     $sql = "SELECT COUNT(*) FROM unit_barang u
             WHERE u.id_barang = :id AND " . SQL_UNIT_LAYAK . "
               AND NOT " . SQL_UNIT_TERPAKAI;
     $st = $pdo->prepare($sql);
     $st->execute([':id' => $idBarang, ':mulai' => $mulai, ':selesai' => $selesai]);
+
+    // fetchColumn() mengambil 1 nilai skalar hasil COUNT(*)
     return (int) $st->fetchColumn();
 }
 
-/** Jumlah unit layak sewa saat ini (tanpa memperhitungkan tanggal). */
+/** Jumlah unit layak sewa saat ini (dipakai jika penyewa belum memilih tanggal). */
 function jumlahUnitLayak(PDO $pdo, $idBarang)
 {
     $st = $pdo->prepare("SELECT COUNT(*) FROM unit_barang u WHERE u.id_barang = ? AND " . SQL_UNIT_LAYAK);
@@ -45,7 +61,10 @@ function jumlahUnitLayak(PDO $pdo, $idBarang)
     return (int) $st->fetchColumn();
 }
 
-/** Daftar ID unit tersedia (dipakai saat alokasi, di dalam transaksi). */
+/**
+ * [4] [POIN 1: ROW-LEVEL LOCKING] Memilih sejumlah ID unit fisik yang bebas
+ *     dan langsung mengunci barisnya (FOR UPDATE) di dalam transaksi aktif.
+ */
 function ambilUnitTersedia(PDO $pdo, $idBarang, $mulai, $selesai, $jumlah)
 {
     $sql = "SELECT u.id_unit FROM unit_barang u
@@ -56,28 +75,34 @@ function ambilUnitTersedia(PDO $pdo, $idBarang, $mulai, $selesai, $jumlah)
             FOR UPDATE";
     $st = $pdo->prepare($sql);
     $st->execute([':id' => $idBarang, ':mulai' => $mulai, ':selesai' => $selesai]);
+
+    // FETCH_COLUMN mengubah hasil 1 kolom menjadi array 1 dimensi berisi daftar id_unit
     return $st->fetchAll(PDO::FETCH_COLUMN);
 }
 
 /**
- * Mengalokasikan unit untuk seluruh detail pesanan (status 'ditahan').
- * HARUS dipanggil di dalam transaksi. Melempar Exception jika stok kurang.
+ * [5] [POIN 1: ALOKASI TRANSAKSIONAL & ANTI-DEADLOCK]
+ *     Mengalokasikan unit fisik ke tabel alokasi_unit (status 'ditahan').
+ *     WAJIB dipanggil di dalam beginTransaction(). Melempar RuntimeException
+ *     jika stok kurang agar pemanggil melakukan rollBack().
  */
 function alokasikanUnitPesanan(PDO $pdo, array $pesanan)
 {
+    // Urutkan d.id_barang agar semua transaksi mengunci barang dalam urutan sama -> anti-deadlock
     $st = $pdo->prepare("SELECT d.id_detail_pesanan, d.id_barang, d.jumlah, b.nama_barang
                          FROM detail_pesanan d JOIN barang b ON b.id_barang = d.id_barang
                          WHERE d.id_pesanan = ? ORDER BY d.id_barang");
     $st->execute([$pesanan['id_pesanan']]);
     $detail = $st->fetchAll();
 
-    // Kunci baris barang (urut ID → mencegah deadlock) agar alokasi
-    // barang yang sama diproses bergiliran, mencegah alokasi ganda.
+    // Kunci baris induk di tabel barang (FOR UPDATE) sehingga verifikasi pesanan lain
+    // yang meminta barang sama diproses bergiliran -> mencegah double booking (race condition)
     $kunci = $pdo->prepare("SELECT id_barang FROM barang WHERE id_barang = ? FOR UPDATE");
     foreach ($detail as $d) {
         $kunci->execute([$d['id_barang']]);
     }
 
+    // [POIN 4: EFISIENSI PREPARED STATEMENT] Prepare 1x di luar loop, execute berulang di dalam loop
     $ins = $pdo->prepare("INSERT INTO alokasi_unit (id_alokasi, id_detail_pesanan, id_unit, status_alokasi)
                           VALUES (?, ?, ?, 'ditahan')");
     foreach ($detail as $d) {
@@ -92,7 +117,7 @@ function alokasikanUnitPesanan(PDO $pdo, array $pesanan)
     }
 }
 
-/** Total biaya sewa pesanan (jumlah subtotal detail). */
+/** [POIN 4: FUNGSI AGREGASI] Total biaya sewa pesanan dari SUM(subtotal) + COALESCE. */
 function totalPesanan(PDO $pdo, $idPesanan)
 {
     $st = $pdo->prepare("SELECT COALESCE(SUM(subtotal),0) FROM detail_pesanan WHERE id_pesanan = ?");
@@ -101,8 +126,9 @@ function totalPesanan(PDO $pdo, $idPesanan)
 }
 
 /**
- * Menandai pesanan yang melewati batas pembayaran tanpa bukti yang sedang
- * diverifikasi sebagai 'kedaluwarsa'. Dipanggil secara lazy (tanpa cron).
+ * [6] [POIN 1: LAZY EXPIRATION] & [POIN 4: $pdo->exec() + NOT EXISTS]
+ *     Otomatis mengubah pesanan yang melewati batas_pembayaran (15 menit)
+ *     menjadi 'kedaluwarsa' jika belum ada bukti bayar yang menunggu/berhasil.
  */
 function prosesKedaluwarsa(PDO $pdo)
 {

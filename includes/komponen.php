@@ -1,5 +1,12 @@
 <?php
-/** Kartu produk katalog. $b: baris barang (+nama_kategori), $tersedia: int|null */
+/*
+|==========================================================================
+| [POIN 3: ALUR DATA - KOMPONEN RENDER FRONT-END (ARRAY PHP -> HTML)]
+|==========================================================================
+| Mengubah 1 baris array produk ($b) + angka stok dinamis ($tersedia)
+| menjadi potongan HTML kartu produk. Memakai ob_start()/ob_get_clean()
+| serta membungkus seluruh teks dengan e() untuk mencegah serangan XSS.
+*/
 function kartuBarang(array $b, $tersedia, $keteranganTersedia = 'unit siap')
 {
     $link = url('penyewa/detail_barang.php?id=' . urlencode($b['id_barang']));
@@ -9,6 +16,7 @@ function kartuBarang(array $b, $tersedia, $keteranganTersedia = 'unit siap')
         <a href="<?= $link ?>" class="product-img">
             <img src="<?= e(gambarBarang($b['foto'])) ?>" alt="<?= e($b['nama_barang']) ?>" loading="lazy">
             <?php if ($tersedia !== null): ?>
+                <!-- Chip stok otomatis berubah mengikuti hasil jumlahTersedia() di database -->
                 <span class="stock-chip <?= $habis ? 'habis' : '' ?>"><i></i><?= $habis ? 'Tidak tersedia' : (int) $tersedia . ' ' . e($keteranganTersedia) ?></span>
             <?php endif; ?>
         </a>

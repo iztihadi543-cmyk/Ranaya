@@ -1,13 +1,28 @@
 <?php
+/*
+|==========================================================================
+| [POIN 2: CRUD - READ & FORM C/U/D] & [POIN 3: ALUR DATA SSR (DB -> HTML)]
+|==========================================================================
+| File ini terbagi jelas menjadi 2 bagian:
+|   - BAGIAN A (Atas)  : Back-end -> ambil parameter $_GET & query SELECT ke MySQL
+|   - BAGIAN B (Bawah) : Front-end -> render array PHP ke tabel HTML + form POST
+| Seluruh aksi ubah data (tambah/ubah/nonaktifkan) dikirim ke proses/kategori.php.
+*/
+
+// =========================================================================
+// BAGIAN A — BACK-END (Otorisasi, Filter $_GET, & Eksekusi Query READ)
+// =========================================================================
 require_once __DIR__ . '/../config/auth.php';
 require_once __DIR__ . '/../includes/inventaris.php';
 
 $admin = wajibPeran('admin', 'superadmin');
 prosesKedaluwarsa($pdo);
 
+// [1] Ambil parameter pencarian (?q=...) dan mode edit (?edit=...) dari URL ($_GET)
 $q = trim((string) ($_GET['q'] ?? ''));
 $editId = trim((string) ($_GET['edit'] ?? ''));
 
+// [2] [POIN 4: DYNAMIC WHERE + NAMED PLACEHOLDER] Susun filter pencarian secara aman
 $where = [];
 $params = [];
 if ($q !== '') {
@@ -16,6 +31,8 @@ if ($q !== '') {
     $params[':q2'] = '%' . $q . '%';
 }
 
+// [3] [POIN 2: READ] & [POIN 4: LEFT JOIN + SCALAR SUBQUERY]
+//     Ambil daftar kategori beserta jumlah produk, jumlah unit fisik, dan nama admin pembaru
 $sql = "SELECT k.*,
         (SELECT COUNT(*) FROM barang b WHERE b.id_kategori = k.id_kategori) AS jumlah_produk,
         (SELECT COUNT(*) FROM unit_barang u JOIN barang b ON b.id_barang = u.id_barang WHERE b.id_kategori = k.id_kategori AND u.status_unit <> 'nonaktif') AS jumlah_unit,
@@ -27,8 +44,9 @@ $sql = "SELECT k.*,
 
 $st = $pdo->prepare($sql);
 $st->execute($params);
-$kategori = $st->fetchAll();
+$kategori = $st->fetchAll(); // Hasil tabel MySQL berubah menjadi Array Asosiatif PHP
 
+// [4] [POIN 2: READ 1 BARIS UNTUK FORM EDIT] Jika URL membawa ?edit=<id>, tarik data lama
 $editData = null;
 if ($editId !== '') {
     $stE = $pdo->prepare("SELECT * FROM kategori WHERE id_kategori = ? LIMIT 1");
@@ -38,7 +56,12 @@ if ($editId !== '') {
 
 $judul = 'Kelola Kategori';
 $menu = 'kategori';
+// Memuat header + sidebar admin + tampilFlash() (notifikasi dari proses/kategori.php)
 require __DIR__ . '/../includes/admin_atas.php';
+
+// =========================================================================
+// BAGIAN B — FRONT-END (Render Array PHP ke HTML & Form POST ke proses/)
+// =========================================================================
 ?>
 <div class="admin-hero">
     <div>
@@ -59,6 +82,7 @@ require __DIR__ . '/../includes/admin_atas.php';
     </form>
 </div>
 
+<!-- [FORM UPDATE] Muncul saat ?edit=<id> aktif; kirim POST aksi=ubah ke proses/kategori.php -->
 <?php if ($editData): ?>
     <div class="card mb-3" style="border-color:var(--primary)">
         <div class="card-head">
@@ -91,6 +115,7 @@ require __DIR__ . '/../includes/admin_atas.php';
     </div>
 <?php endif; ?>
 
+<!-- [TABEL READ] Loop foreach array $kategori dari DB; semua teks dibungkus e() (anti-XSS) -->
 <div class="card card-flush">
     <?php if ($kategori): ?>
         <div class="table-wrap">
@@ -109,7 +134,9 @@ require __DIR__ . '/../includes/admin_atas.php';
                             <td class="small muted"><?= e($k['nama_pembaru'] ?? '-') ?><br><?= e(tglIndo($k['diperbarui_pada'], true)) ?></td>
                             <td class="text-right">
                                 <div class="flex" style="justify-content:flex-end">
+                                    <!-- Tombol Ubah -> kirim GET ?edit=<id> untuk memuat form edit -->
                                     <a href="<?= url('admin/kategori.php?edit=' . urlencode($k['id_kategori'])) ?>" class="btn btn-outline btn-sm">Ubah</a>
+                                    <!-- [FORM SOFT DELETE] Kirim POST aksi=status untuk Nonaktifkan / Aktifkan -->
                                     <form method="POST" action="<?= url('proses/kategori.php') ?>">
                                         <?= csrfField() ?>
                                         <input type="hidden" name="aksi" value="status">
@@ -130,6 +157,7 @@ require __DIR__ . '/../includes/admin_atas.php';
     <?php endif; ?>
 </div>
 
+<!-- [FORM CREATE] Modal tambah baru; kirim POST aksi=tambah + token CSRF ke proses/kategori.php -->
 <div class="modal" id="modal-tambah-kategori">
     <div class="modal-box">
         <div class="flex-between mb-2">

@@ -1,4 +1,13 @@
 <?php
+/*
+|==========================================================================
+| [POIN 3: ALUR DATA - GERBANG KEAMANAN & SESSION]
+|==========================================================================
+| Dimuat di awal setiap halaman & file proses. Menyediakan:
+|   1. Koneksi database ($pdo) & helper umum (fungsi.php)
+|   2. Pengelolaan PHP Session yang aman (httponly, samesite)
+|   3. Gerbang otorisasi wajibLogin() dan wajibPeran() (RBAC)
+*/
 
 require_once __DIR__ . '/app.php';
 require_once __DIR__ . '/database.php';
@@ -6,16 +15,16 @@ require_once __DIR__ . '/../includes/fungsi.php';
 
 /*
 |--------------------------------------------------------------------------
-| Memulai Session
+| [1] Memulai Session dengan Cookie Aman
 |--------------------------------------------------------------------------
 */
 
 if (session_status() === PHP_SESSION_NONE) {
 
     session_set_cookie_params([
-        'httponly' => true,
+        'httponly' => true, // Mencegah cookie session dibaca lewat JavaScript (XSS)
         'secure' => !empty($_SERVER['HTTPS']) && $_SERVER['HTTPS'] !== 'off',
-        'samesite' => 'Lax'
+        'samesite' => 'Lax' // Membantu mencegah serangan CSRF lintas situs
     ]);
 
     session_start();
@@ -65,8 +74,10 @@ function hapusSession()
 
 /*
 |--------------------------------------------------------------------------
-| Memeriksa Status Login dan Akun
+| [2] Memeriksa Status Login & Validasi Ulang Akun ke Database
 |--------------------------------------------------------------------------
+| [POIN 4: EKSEKUSI QUERY] Contoh Prepared Statement memakai named
+| placeholder (:id) agar input tidak pernah menyatu dengan sintaks SQL.
 */
 
 function wajibLogin()
@@ -81,6 +92,7 @@ function wajibLogin()
     try {
         global $pdo;
 
+        // Tahap 1 (Prepare): template SQL dikirim ke MySQL untuk di-compile
         $query = "SELECT id_pengguna, nama, email, no_telepon, peran, status_akun
                   FROM pengguna
                   WHERE id_pengguna = :id
@@ -88,12 +100,15 @@ function wajibLogin()
 
         $stmt = $pdo->prepare($query);
 
+        // Tahap 2 (Execute): nilai parameter :id dikirim terpisah dari query SQL
         $stmt->execute([
             ':id' => $pengguna['id_pengguna']
         ]);
 
+        // Tahap 3 (Fetch): ambil 1 baris data sebagai array asosiatif
         $data = $stmt->fetch();
 
+        // Jika akun sudah dinonaktifkan admin (soft delete), paksa keluar
         if (!$data || $data['status_akun'] !== 'aktif') {
             hapusSession();
             session_start();
@@ -101,7 +116,7 @@ function wajibLogin()
             redirect('login.php');
         }
 
-        // Memperbarui data session
+        // Sinkronkan data session dengan data terbaru dari database
         $_SESSION['pengguna'] = $data;
 
         return $data;
@@ -116,8 +131,9 @@ function wajibLogin()
 
 /*
 |--------------------------------------------------------------------------
-| Memeriksa Hak Akses Berdasarkan Peran
+| [3] Memeriksa Hak Akses Berdasarkan Peran (RBAC)
 |--------------------------------------------------------------------------
+| Contoh pemakaian: wajibPeran('admin', 'superadmin') atau wajibPeran('penyewa')
 */
 
 function wajibPeran(...$peranDiizinkan)
