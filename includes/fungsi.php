@@ -28,15 +28,13 @@ function kembali($fallback = 'index.php')
     redirect($fallback);
 }
 
-// [POIN 3: KEAMANAN OUTPUT / ANTI-XSS]
-// Wajib membungkus setiap teks dari database/input sebelum dicetak ke HTML
+// Escape output HTML untuk mencegah serangan XSS
 function e($teks)
 {
     return htmlspecialchars((string) $teks, ENT_QUOTES, 'UTF-8');
 }
 
-// [POIN 1: PRIMARY KEY NON-SEQUENTIAL]
-// Menghasilkan ID acak 32 karakter hex (128-bit) agar ID di URL tidak mudah ditebak
+// Membuat primary key acak 32 karakter hex (128-bit) agar ID tidak berurutan/mudah ditebak
 function buatId()
 {
     return bin2hex(random_bytes(16));
@@ -47,9 +45,7 @@ function rupiah($angka)
     return 'Rp' . number_format((int) $angka, 0, ',', '.');
 }
 
-/* ---------- [POIN 3: FLASH MESSAGE / JEMBATAN POLA PRG] ---------- */
-// Menitipkan notifikasi di $_SESSION sebelum redirect(), lalu ditampilkan
-// sekali dan langsung dihapus (unset) saat halaman tujuan dimuat.
+/* ---------- Flash message (notifikasi sekali tampil lintas redirect/PRG) ---------- */
 
 function setFlash($jenis, $pesan)
 {
@@ -75,9 +71,7 @@ function tampilFlash()
     return $html;
 }
 
-/* ---------- [POIN 3: PROTEKSI CSRF PADA SEMUA FORM POST] ---------- */
-// Setiap form yang mengubah data menyisipkan csrfField(), lalu file di proses/
-// memvalidasinya dengan wajibPostCsrf() memakai perbandingan aman hash_equals().
+/* ---------- CSRF (proteksi semua form POST yang mengubah data) ---------- */
 
 function csrfToken()
 {

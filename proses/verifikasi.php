@@ -1,19 +1,13 @@
 <?php
 /*
-|==========================================================================
-| [POIN 1: TRANSAKSI ACID & ROW LOCKING (FOR UPDATE)]
-| [POIN 3: ALUR DATA LINTAS PERAN (ADMIN -> DB -> STOK KATALOG PENYEWA)]
-| [POIN 4: EKSEKUSI MULTI-TABEL DALAM SATU TRANSAKSI]
-|==========================================================================
-| Menerima POST dari form admin/pembayaran.php saat Admin klik
-| "Verifikasi & Setujui" atau "Tolak Pembayaran".
-| Jika disetujui, 3 tabel diubah serentak secara atomik:
-|   1. INSERT alokasi_unit (status = 'ditahan') -> stok katalog berkurang
-|   2. UPDATE pembayaran   (status = 'berhasil')
-|   3. UPDATE pesanan      (status = 'menunggu_persiapan')
+|--------------------------------------------------------------------------
+| Pemrosesan Verifikasi Pembayaran Manual & Alokasi Unit Transaksional
+|--------------------------------------------------------------------------
+| Memproses keputusan admin (setujui/tolak) dari admin/pembayaran.php di
+| dalam satu transaksi database. Saat disetujui, 3 tabel diperbarui secara
+| atomik: alokasi_unit (INSERT), pembayaran (UPDATE), dan pesanan (UPDATE).
 */
 
-// [1] Gerbang keamanan, otorisasi peran, & validasi CSRF
 require_once __DIR__ . '/../config/auth.php';
 require_once __DIR__ . '/../includes/inventaris.php';
 
@@ -21,7 +15,7 @@ $admin = wajibPeran('admin', 'superadmin');
 wajibPostCsrf('admin/pembayaran.php');
 prosesKedaluwarsa($pdo);
 
-// [2] Ambil data form POST dari admin/pembayaran.php
+// Ambil input keputusan verifikasi dari form POST
 $idPembayaran = trim((string) ($_POST['id_pembayaran'] ?? ''));
 $keputusan = (string) ($_POST['keputusan'] ?? '');
 $catatan = inputTeks('catatan_admin', 500);
@@ -37,10 +31,10 @@ if ($keputusan === 'tolak' && $catatan === '') {
 }
 
 try {
-    // [3] [POIN 1: TRANSAKSI ACID] Semua query di bawah harus berhasil semua, atau batal semua
+    // Mulai transaksi agar perubahan lintas tabel bersifat atomik (berhasil semua atau batal semua)
     $pdo->beginTransaction();
 
-    // Kunci baris pembayaran dengan FOR UPDATE agar tidak diverifikasi ganda oleh 2 admin bersamaan
+    // Kunci baris pembayaran (FOR UPDATE) agar tidak diverifikasi ganda secara bersamaan
     $stPay = $pdo->prepare("SELECT * FROM pembayaran WHERE id_pembayaran = ? FOR UPDATE");
     $stPay->execute([$idPembayaran]);
     $bayar = $stPay->fetch();
@@ -52,7 +46,7 @@ try {
         throw new RuntimeException('Pembayaran ini sudah diverifikasi sebelumnya (status: ' . $bayar['status_pembayaran'] . ').');
     }
 
-    // Kunci baris pesanan terkait dengan FOR UPDATE
+    // Kunci baris pesanan terkait sebelum mengubah status atau mengalokasikan unit
     $stOrd = $pdo->prepare("SELECT * FROM pesanan WHERE id_pesanan = ? FOR UPDATE");
     $stOrd->execute([$bayar['id_pesanan']]);
     $pesanan = $stOrd->fetch();
@@ -61,33 +55,31 @@ try {
         throw new RuntimeException('Data pesanan tidak ditemukan.');
     }
 
-    // [4A] CABANG SETUJUI -> alokasikan unit fisik + update pembayaran & pesanan
     if ($keputusan === 'setujui') {
         if ($pesanan['status_pesanan'] !== 'menunggu_pembayaran') {
             throw new RuntimeException('Pesanan tidak lagi berstatus Menunggu Pembayaran.');
         }
 
-        // Langkah 4.1: INSERT unit fisik ke alokasi_unit (status 'ditahan') + kunci barang FOR UPDATE
-        // Jika stok kurang -> lempar RuntimeException -> otomatis masuk catch & rollBack()
+        // Alokasikan unit fisik ke alokasi_unit (status 'ditahan'); gagal -> lempar Exception -> rollBack
         alokasikanUnitPesanan($pdo, $pesanan);
 
-        // Langkah 4.2: UPDATE status pembayaran menjadi 'berhasil' + catat id_admin & waktu bayar
+        // Perbarui status pembayaran menjadi berhasil & catat admin verifikator
         $pdo->prepare("UPDATE pembayaran
                        SET status_pembayaran = 'berhasil', id_admin = ?, catatan_admin = ?, dibayar_pada = NOW()
                        WHERE id_pembayaran = ?")
             ->execute([$admin['id_pengguna'], $catatan !== '' ? $catatan : null, $idPembayaran]);
 
-        // Langkah 4.3: UPDATE status pesanan menjadi 'menunggu_persiapan'
+        // Perbarui status pesanan agar masuk tahap persiapan alat
         $pdo->prepare("UPDATE pesanan SET status_pesanan = 'menunggu_persiapan' WHERE id_pesanan = ?")
             ->execute([$pesanan['id_pesanan']]);
 
-        // Commit permanen -> mulai titik ini, stok di penyewa/katalog.php otomatis berkurang
+        // Simpan seluruh perubahan secara permanen, lalu kembali ke halaman admin (pola PRG)
         $pdo->commit();
         setFlash('success', 'Pembayaran ' . $pesanan['kode_pesanan'] . ' disetujui dan unit fisik telah dialokasikan.');
         redirect('admin/pembayaran.php');
     }
 
-    // [4B] CABANG TOLAK -> update pembayaran 'ditolak' & beri jendela 15 menit lagi
+    // Keputusan === 'tolak'
     $pdo->prepare("UPDATE pembayaran
                    SET status_pembayaran = 'ditolak', id_admin = ?, catatan_admin = ?
                    WHERE id_pembayaran = ?")
@@ -105,7 +97,7 @@ try {
     redirect('admin/pembayaran.php');
 
 } catch (Throwable $e) {
-    // [5] [POIN 1: ROLLBACK] Batalkan seluruh perubahan jika terjadi konflik stok / error DB
+    // Batalkan semua perubahan jika stok habis atau terjadi error database
     if ($pdo->inTransaction()) {
         $pdo->rollBack();
     }

@@ -1,24 +1,18 @@
 <?php
 /*
-|==========================================================================
-| [POIN 3: ALUR DATA (DB -> BACK-END -> FRONT-END)]
-| [POIN 4: EKSEKUSI QUERY DINAMIS + WHITELIST ORDER BY]
-|==========================================================================
-| Halaman katalog publik (SSR):
-|   - BAGIAN A (Atas)  : Ambil filter $_GET, jalankan SELECT produk & kategori
-|   - BAGIAN B (Bawah) : Hitung stok dinamis per tanggal & render via kartuBarang()
+|--------------------------------------------------------------------------
+| Halaman Katalog Publik (Pencarian, Filter Kategori, & Stok Per Tanggal)
+|--------------------------------------------------------------------------
+| Bagian atas memproses filter $_GET dan mengambil data dari MySQL,
+| lalu bagian bawah merender kartu produk beserta ketersediaan unit fisik.
 */
-
-// =========================================================================
-// BAGIAN A — BACK-END (Persiapan Filter $_GET & Eksekusi Query READ)
-// =========================================================================
 require_once __DIR__ . '/../config/auth.php';
 require_once __DIR__ . '/../includes/inventaris.php';
 require_once __DIR__ . '/../includes/komponen.php';
 
 prosesKedaluwarsa($pdo);
 
-// [1] Baca parameter filter dari URL ($_GET)
+// Ambil parameter filter dari URL ($_GET)
 $q = trim((string) ($_GET['q'] ?? ''));
 $idKategori = (string) ($_GET['kategori'] ?? '');
 $urut = (string) ($_GET['urut'] ?? 'terbaru');
@@ -32,12 +26,12 @@ if ($mulai !== '' || $selesai !== '') {
     $pakaiTanggal = $errTanggal === null;
 }
 
-// [2] [POIN 4: $pdo->query()] Dipakai karena query statis tanpa input user
+// Query statis tanpa input user untuk daftar chip kategori aktif
 $kategori = $pdo->query("SELECT k.id_kategori, k.nama_kategori,
         (SELECT COUNT(*) FROM barang b WHERE b.id_kategori = k.id_kategori AND b.status_barang = 'aktif') AS n
     FROM kategori k WHERE k.status_kategori = 'aktif' ORDER BY k.nama_kategori")->fetchAll();
 
-// [3] [POIN 4: DYNAMIC WHERE + NAMED PLACEHOLDER] Hanya tampilkan produk & kategori aktif (efek Soft Delete)
+// Susun kondisi WHERE dinamis (hanya tampilkan produk & kategori berstatus aktif)
 $where = ["b.status_barang = 'aktif'", "k.status_kategori = 'aktif'"];
 $param = [];
 if ($q !== '') {
@@ -50,8 +44,7 @@ if ($idKategori !== '') {
     $param[':kat'] = $idKategori;
 }
 
-// [4] [POIN 4: WHITELIST ORDER BY] Karena nama kolom tidak bisa pakai placeholder (?),
-//     input $_GET['urut'] dipetakan ke daftar tetap agar tetap aman dari SQL Injection
+// Whitelist kolom ORDER BY karena nama kolom tidak dapat menggunakan placeholder (?)
 $order = [
     'terbaru' => 'b.dibuat_pada DESC',
     'harga_naik' => 'b.harga_sewa_per_hari ASC',
@@ -59,7 +52,7 @@ $order = [
     'nama' => 'b.nama_barang ASC',
 ][$urut] ?? 'b.dibuat_pada DESC';
 
-// [5] [POIN 4: INNER JOIN + PREPARED STATEMENT] Ambil daftar produk sesuai filter -> Array PHP
+// Ambil daftar produk hasil JOIN barang & kategori menjadi array asosiatif PHP
 $st = $pdo->prepare("SELECT b.*, k.nama_kategori FROM barang b
     JOIN kategori k ON k.id_kategori = b.id_kategori
     WHERE " . implode(' AND ', $where) . " ORDER BY $order");
@@ -76,10 +69,6 @@ function linkKatalog($ubah)
 $judul = 'Katalog Peralatan';
 $menu = 'katalog';
 require __DIR__ . '/../includes/header.php';
-
-// =========================================================================
-// BAGIAN B — FRONT-END (Render Array $barang & Stok Real-Time ke HTML)
-// =========================================================================
 ?>
 <main class="page">
     <div class="container">
@@ -129,7 +118,6 @@ require __DIR__ . '/../includes/header.php';
                         <?php if ($pakaiTanggal): ?>· ketersediaan <?= e(tglIndo($mulai)) ?> – <?= e(tglIndo($selesai)) ?><?php endif; ?></p>
                 </div>
                 <?php if ($barang): ?>
-                    <!-- [POIN 3: RENDER DATA KE FRONT-END] Loop produk, hitung stok dinamis dari alokasi_unit, lalu cetak kartu HTML -->
                     <div class="grid grid-3">
                         <?php foreach ($barang as $b):
                             $n = $pakaiTanggal ? jumlahTersedia($pdo, $b['id_barang'], $mulai, $selesai) : jumlahUnitLayak($pdo, $b['id_barang']);

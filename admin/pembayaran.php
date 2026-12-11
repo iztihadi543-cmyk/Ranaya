@@ -1,23 +1,18 @@
 <?php
 /*
-|==========================================================================
-| [POIN 3: ALUR DATA LINTAS PERAN - PANEL INSPEKSI & VERIFIKASI ADMIN]
-| [POIN 4: MULTI-TABLE JOIN + CONDITIONAL AGGREGATION]
-|==========================================================================
-| Pasangan Back-end pemroses POST : proses/verifikasi.php
-| Penyaji gambar bukti bayar      : berkas.php?id=<id_pembayaran>
+|--------------------------------------------------------------------------
+| Halaman Antrean & Inspeksi Verifikasi Pembayaran (Admin & Superadmin)
+|--------------------------------------------------------------------------
+| Menampilkan bukti bayar lewat berkas.php (terotorisasi) dan mengirim
+| keputusan setujui/tolak via form POST ke proses/verifikasi.php.
 */
-
-// =========================================================================
-// BAGIAN A — BACK-END (Query Antrean Pembayaran & Cek Ketersediaan Stok)
-// =========================================================================
 require_once __DIR__ . '/../config/auth.php';
 require_once __DIR__ . '/../includes/inventaris.php';
 
 $admin = wajibPeran('admin', 'superadmin');
 prosesKedaluwarsa($pdo);
 
-// [1] Filter tab (whitelist) & pencarian dari $_GET
+// Validasi tab aktif (whitelist) dan parameter pencarian dari $_GET
 $tab = (string) ($_GET['tab'] ?? 'menunggu_verifikasi');
 if (!in_array($tab, ['menunggu_verifikasi', 'berhasil', 'ditolak'], true)) {
     $tab = 'menunggu_verifikasi';
@@ -25,7 +20,7 @@ if (!in_array($tab, ['menunggu_verifikasi', 'berhasil', 'ditolak'], true)) {
 $q = trim((string) ($_GET['q'] ?? ''));
 $pilihId = trim((string) ($_GET['id'] ?? ''));
 
-// [2] [POIN 4: CONDITIONAL SUM] Hitung jumlah pembayaran per status dalam 1 query
+// Hitung jumlah antrean per status dalam satu query agregasi
 $hitungTab = $pdo->query("SELECT
     SUM(status_pembayaran = 'menunggu_verifikasi') AS menunggu,
     SUM(status_pembayaran = 'berhasil') AS berhasil,
@@ -40,7 +35,7 @@ if ($q !== '') {
     $params[':q2'] = '%' . $q . '%';
 }
 
-// [3] [POIN 4: MULTI-TABLE JOIN (pembayaran + pesanan + pengguna penyewa + pengguna admin)]
+// Ambil daftar pembayaran dengan JOIN ke pesanan, penyewa, dan admin verifikator
 $sql = "SELECT b.*, p.kode_pesanan, p.tanggal_mulai, p.tanggal_selesai, p.durasi_hari, p.status_pesanan,
                pgn.nama AS nama_penyewa, pgn.no_telepon, pgn.email,
                adm.nama AS nama_admin
@@ -69,7 +64,7 @@ if ($daftar) {
     }
 }
 
-// [4] Ambil detail item pesanan terpilih & hitung stok terkini untuk periode sewa tersebut
+// Ambil detail item pesanan terpilih dan cek ketersediaan unit untuk periode sewa
 $detailAktif = [];
 $stokCukup = true;
 if ($aktif) {
@@ -90,10 +85,6 @@ if ($aktif) {
 $judul = 'Verifikasi Pembayaran';
 $menu = 'pembayaran';
 require __DIR__ . '/../includes/admin_atas.php';
-
-// =========================================================================
-// BAGIAN B — FRONT-END (Tampilkan Bukti via berkas.php & Form Keputusan)
-// =========================================================================
 ?>
 <div class="admin-hero">
     <div>
@@ -154,7 +145,6 @@ require __DIR__ . '/../includes/admin_atas.php';
 
                 <div class="grid grid-2" style="align-items:start">
                     <div>
-                        <!-- [POIN 3: BERKAS PRIVAT] Bukti bayar disajikan lewat berkas.php (dicek login & peran di DB) -->
                         <?php if ($aktif['bukti_pembayaran']): ?>
                             <a href="<?= url('berkas.php?id=' . urlencode($aktif['id_pembayaran'])) ?>" target="_blank" title="Klik untuk ukuran penuh">
                                 <img class="proof-img" src="<?= url('berkas.php?id=' . urlencode($aktif['id_pembayaran'])) ?>" alt="Bukti pembayaran">
@@ -207,7 +197,6 @@ require __DIR__ . '/../includes/admin_atas.php';
                                 </div>
                             <?php endif; ?>
 
-                            <!-- [POIN 3: FORM KEPUTUSAN POST] Kirim csrf_token, id_pembayaran, catatan_admin, & keputusan ke proses/verifikasi.php -->
                             <form method="POST" action="<?= url('proses/verifikasi.php') ?>" class="stack" style="gap:12px">
                                 <?= csrfField() ?>
                                 <input type="hidden" name="id_pembayaran" value="<?= e($aktif['id_pembayaran']) ?>">

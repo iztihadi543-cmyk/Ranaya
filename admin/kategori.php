@@ -1,28 +1,23 @@
 <?php
 /*
-|==========================================================================
-| [POIN 2: CRUD - READ & FORM C/U/D] & [POIN 3: ALUR DATA SSR (DB -> HTML)]
-|==========================================================================
-| File ini terbagi jelas menjadi 2 bagian:
-|   - BAGIAN A (Atas)  : Back-end -> ambil parameter $_GET & query SELECT ke MySQL
-|   - BAGIAN B (Bawah) : Front-end -> render array PHP ke tabel HTML + form POST
-| Seluruh aksi ubah data (tambah/ubah/nonaktifkan) dikirim ke proses/kategori.php.
+|--------------------------------------------------------------------------
+| Halaman Kelola Kategori (READ & Form CRUD)
+|--------------------------------------------------------------------------
+| Bagian atas  : Back-end (cek akses, filter $_GET, query SELECT ke database)
+| Bagian bawah : Front-end (tabel daftar kategori & form POST ke proses/kategori.php)
 */
 
-// =========================================================================
-// BAGIAN A — BACK-END (Otorisasi, Filter $_GET, & Eksekusi Query READ)
-// =========================================================================
 require_once __DIR__ . '/../config/auth.php';
 require_once __DIR__ . '/../includes/inventaris.php';
 
 $admin = wajibPeran('admin', 'superadmin');
 prosesKedaluwarsa($pdo);
 
-// [1] Ambil parameter pencarian (?q=...) dan mode edit (?edit=...) dari URL ($_GET)
+// Ambil parameter pencarian (?q=...) dan ID edit (?edit=...) dari URL
 $q = trim((string) ($_GET['q'] ?? ''));
 $editId = trim((string) ($_GET['edit'] ?? ''));
 
-// [2] [POIN 4: DYNAMIC WHERE + NAMED PLACEHOLDER] Susun filter pencarian secara aman
+// Susun filter WHERE dinamis dengan named placeholder agar aman dari SQL Injection
 $where = [];
 $params = [];
 if ($q !== '') {
@@ -31,8 +26,7 @@ if ($q !== '') {
     $params[':q2'] = '%' . $q . '%';
 }
 
-// [3] [POIN 2: READ] & [POIN 4: LEFT JOIN + SCALAR SUBQUERY]
-//     Ambil daftar kategori beserta jumlah produk, jumlah unit fisik, dan nama admin pembaru
+// READ: Ambil daftar kategori beserta jumlah produk, jumlah unit fisik, dan nama admin pembaru
 $sql = "SELECT k.*,
         (SELECT COUNT(*) FROM barang b WHERE b.id_kategori = k.id_kategori) AS jumlah_produk,
         (SELECT COUNT(*) FROM unit_barang u JOIN barang b ON b.id_barang = u.id_barang WHERE b.id_kategori = k.id_kategori AND u.status_unit <> 'nonaktif') AS jumlah_unit,
@@ -44,9 +38,9 @@ $sql = "SELECT k.*,
 
 $st = $pdo->prepare($sql);
 $st->execute($params);
-$kategori = $st->fetchAll(); // Hasil tabel MySQL berubah menjadi Array Asosiatif PHP
+$kategori = $st->fetchAll(); // Hasil query diubah menjadi array asosiatif PHP
 
-// [4] [POIN 2: READ 1 BARIS UNTUK FORM EDIT] Jika URL membawa ?edit=<id>, tarik data lama
+// READ (1 baris): Ambil data lama kategori jika sedang membuka mode edit (?edit=<id>)
 $editData = null;
 if ($editId !== '') {
     $stE = $pdo->prepare("SELECT * FROM kategori WHERE id_kategori = ? LIMIT 1");
@@ -56,12 +50,8 @@ if ($editId !== '') {
 
 $judul = 'Kelola Kategori';
 $menu = 'kategori';
-// Memuat header + sidebar admin + tampilFlash() (notifikasi dari proses/kategori.php)
+// Memuat layout atas admin beserta tampilan notifikasi flash dari session
 require __DIR__ . '/../includes/admin_atas.php';
-
-// =========================================================================
-// BAGIAN B — FRONT-END (Render Array PHP ke HTML & Form POST ke proses/)
-// =========================================================================
 ?>
 <div class="admin-hero">
     <div>

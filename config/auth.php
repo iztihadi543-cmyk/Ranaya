@@ -1,12 +1,10 @@
 <?php
 /*
-|==========================================================================
-| [POIN 3: ALUR DATA - GERBANG KEAMANAN & SESSION]
-|==========================================================================
-| Dimuat di awal setiap halaman & file proses. Menyediakan:
-|   1. Koneksi database ($pdo) & helper umum (fungsi.php)
-|   2. Pengelolaan PHP Session yang aman (httponly, samesite)
-|   3. Gerbang otorisasi wajibLogin() dan wajibPeran() (RBAC)
+|--------------------------------------------------------------------------
+| Autentikasi, Session, & Otorisasi Peran (RBAC)
+|--------------------------------------------------------------------------
+| Dimuat di awal setiap halaman/proses untuk menghubungkan database ($pdo),
+| membuka session aman, dan memeriksa status login serta hak akses peran.
 */
 
 require_once __DIR__ . '/app.php';
@@ -15,16 +13,16 @@ require_once __DIR__ . '/../includes/fungsi.php';
 
 /*
 |--------------------------------------------------------------------------
-| [1] Memulai Session dengan Cookie Aman
+| Memulai Session
 |--------------------------------------------------------------------------
 */
 
 if (session_status() === PHP_SESSION_NONE) {
 
     session_set_cookie_params([
-        'httponly' => true, // Mencegah cookie session dibaca lewat JavaScript (XSS)
+        'httponly' => true, // Cookie session tidak dapat diakses lewat JavaScript
         'secure' => !empty($_SERVER['HTTPS']) && $_SERVER['HTTPS'] !== 'off',
-        'samesite' => 'Lax' // Membantu mencegah serangan CSRF lintas situs
+        'samesite' => 'Lax' // Mengurangi risiko pengiriman cookie lintas situs (CSRF)
     ]);
 
     session_start();
@@ -74,10 +72,8 @@ function hapusSession()
 
 /*
 |--------------------------------------------------------------------------
-| [2] Memeriksa Status Login & Validasi Ulang Akun ke Database
+| Memeriksa Status Login dan Akun
 |--------------------------------------------------------------------------
-| [POIN 4: EKSEKUSI QUERY] Contoh Prepared Statement memakai named
-| placeholder (:id) agar input tidak pernah menyatu dengan sintaks SQL.
 */
 
 function wajibLogin()
@@ -92,7 +88,7 @@ function wajibLogin()
     try {
         global $pdo;
 
-        // Tahap 1 (Prepare): template SQL dikirim ke MySQL untuk di-compile
+        // Validasi ulang akun langsung ke database memakai prepared statement (:id)
         $query = "SELECT id_pengguna, nama, email, no_telepon, peran, status_akun
                   FROM pengguna
                   WHERE id_pengguna = :id
@@ -100,15 +96,13 @@ function wajibLogin()
 
         $stmt = $pdo->prepare($query);
 
-        // Tahap 2 (Execute): nilai parameter :id dikirim terpisah dari query SQL
         $stmt->execute([
             ':id' => $pengguna['id_pengguna']
         ]);
 
-        // Tahap 3 (Fetch): ambil 1 baris data sebagai array asosiatif
         $data = $stmt->fetch();
 
-        // Jika akun sudah dinonaktifkan admin (soft delete), paksa keluar
+        // Hentikan sesi jika akun sudah dinonaktifkan (soft delete) oleh admin
         if (!$data || $data['status_akun'] !== 'aktif') {
             hapusSession();
             session_start();
@@ -131,9 +125,8 @@ function wajibLogin()
 
 /*
 |--------------------------------------------------------------------------
-| [3] Memeriksa Hak Akses Berdasarkan Peran (RBAC)
+| Memeriksa Hak Akses Berdasarkan Peran
 |--------------------------------------------------------------------------
-| Contoh pemakaian: wajibPeran('admin', 'superadmin') atau wajibPeran('penyewa')
 */
 
 function wajibPeran(...$peranDiizinkan)
