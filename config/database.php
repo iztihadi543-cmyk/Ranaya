@@ -1,12 +1,4 @@
 <?php
-/*
-|==========================================================================
-| [POIN 2: KONEKSI DATABASE] & [POIN 4: KONFIGURASI EKSEKUSI QUERY]
-|==========================================================================
-| File ini adalah pusat koneksi PHP ke database MySQL menggunakan PDO
-| (PHP Data Objects). Semua halaman dan file proses memakai variabel $pdo
-| dari file ini sehingga konfigurasi koneksi terpusat di satu tempat.
-*/
 
 // [1] Parameter koneksi MySQL (Laragon lokal)
 $host = '127.0.0.1';
