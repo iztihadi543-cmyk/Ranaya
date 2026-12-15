@@ -1,0 +1,367 @@
+Tables_in_ranaya_outdoor
+alokasi_unit
+barang
+detail_pesanan
+kategori
+log_status_unit
+pembatalan
+pembayaran
+pengambilan
+pengembalian
+pengguna
+pesanan
+refund
+unit_barang
+v_ketersediaan_unit
+v_ringkasan_pesanan
+jumlah_fk
+25
+TABLE_NAME	CONSTRAINT_NAME	COLUMN_NAME	REFERENCED_TABLE_NAME	REFERENCED_COLUMN_NAME
+alokasi_unit	fk_alokasi_detail	id_detail_pesanan	detail_pesanan	id_detail_pesanan
+alokasi_unit	fk_alokasi_unit	id_unit	unit_barang	id_unit
+barang	fk_barang_dibuat	dibuat_oleh	pengguna	id_pengguna
+barang	fk_barang_diperbarui	diperbarui_oleh	pengguna	id_pengguna
+barang	fk_barang_kategori	id_kategori	kategori	id_kategori
+detail_pesanan	fk_detail_barang	id_barang	barang	id_barang
+detail_pesanan	fk_detail_pesanan	id_pesanan	pesanan	id_pesanan
+kategori	fk_kategori_dibuat	dibuat_oleh	pengguna	id_pengguna
+kategori	fk_kategori_diperbarui	diperbarui_oleh	pengguna	id_pengguna
+pembatalan	fk_pembatalan_admin	id_admin	pengguna	id_pengguna
+pembatalan	fk_pembatalan_pengguna	id_pengguna	pengguna	id_pengguna
+pembatalan	fk_pembatalan_pesanan	id_pesanan	pesanan	id_pesanan
+pembayaran	fk_pembayaran_admin	id_admin	pengguna	id_pengguna
+pembayaran	fk_pembayaran_pesanan	id_pesanan	pesanan	id_pesanan
+pengambilan	fk_pengambilan_admin	id_admin	pengguna	id_pengguna
+pengambilan	fk_pengambilan_alokasi	id_alokasi	alokasi_unit	id_alokasi
+pengembalian	fk_pengembalian_admin	id_admin	pengguna	id_pengguna
+pengembalian	fk_pengembalian_alokasi	id_alokasi	alokasi_unit	id_alokasi
+pesanan	fk_pesanan_pengguna	id_pengguna	pengguna	id_pengguna
+refund	fk_refund_admin	id_admin	pengguna	id_pengguna
+refund	fk_refund_pembatalan	id_pembatalan	pembatalan	id_pembatalan
+refund	fk_refund_pembayaran	id_pembayaran	pembayaran	id_pembayaran
+unit_barang	fk_unit_barang	id_barang	barang	id_barang
+unit_barang	fk_unit_dibuat	dibuat_oleh	pengguna	id_pengguna
+unit_barang	fk_unit_diperbarui	diperbarui_oleh	pengguna	id_pengguna
+TABLE_NAME	COLUMN_NAME	COLUMN_TYPE	IS_NULLABLE	COLUMN_DEFAULT
+alokasi_unit	id_alokasi	char(32)	NO	NULL
+alokasi_unit	id_detail_pesanan	char(32)	NO	NULL
+alokasi_unit	id_unit	char(32)	NO	NULL
+alokasi_unit	status_alokasi	enum('ditahan','aktif','dibatalkan','selesai')	NO	NULL
+alokasi_unit	dibuat_pada	datetime	YES	CURRENT_TIMESTAMP
+barang	id_barang	char(32)	NO	NULL
+barang	id_kategori	char(32)	NO	NULL
+barang	nama_barang	varchar(40)	NO	NULL
+barang	deskripsi	varchar(120)	YES	NULL
+barang	harga_sewa_per_hari	int	NO	NULL
+barang	foto	varchar(50)	NO	NULL
+barang	status_barang	enum('aktif','nonaktif')	NO	NULL
+barang	dibuat_oleh	char(32)	NO	NULL
+barang	diperbarui_oleh	char(32)	NO	NULL
+barang	dibuat_pada	datetime	YES	CURRENT_TIMESTAMP
+barang	diperbarui_pada	datetime	YES	CURRENT_TIMESTAMP
+detail_pesanan	id_detail_pesanan	char(32)	NO	NULL
+detail_pesanan	id_pesanan	char(32)	NO	NULL
+detail_pesanan	id_barang	char(32)	NO	NULL
+detail_pesanan	jumlah	int	NO	NULL
+detail_pesanan	harga_harian	int	NO	NULL
+detail_pesanan	subtotal	int	NO	NULL
+kategori	id_kategori	char(32)	NO	NULL
+kategori	nama_kategori	varchar(30)	NO	NULL
+kategori	deskripsi	varchar(100)	YES	NULL
+kategori	status_kategori	enum('aktif','nonaktif')	NO	NULL
+kategori	dibuat_oleh	char(32)	NO	NULL
+kategori	diperbarui_oleh	char(32)	NO	NULL
+kategori	dibuat_pada	datetime	YES	CURRENT_TIMESTAMP
+kategori	diperbarui_pada	datetime	YES	CURRENT_TIMESTAMP
+log_status_unit	id_log	char(32)	NO	NULL
+log_status_unit	id_unit	char(32)	NO	NULL
+log_status_unit	status_lama	varchar(20)	NO	NULL
+log_status_unit	status_baru	varchar(20)	NO	NULL
+log_status_unit	waktu_ubah	datetime	NO	NULL
+pembatalan	id_pembatalan	char(32)	NO	NULL
+pembatalan	id_pesanan	char(32)	NO	NULL
+pembatalan	id_pengguna	char(32)	NO	NULL
+pembatalan	id_admin	char(32)	YES	NULL
+pembatalan	alasan	text	NO	NULL
+pembatalan	status_pembatalan	enum('diajukan','disetujui','ditolak','selesai')	NO	NULL
+pembatalan	diajukan_pada	datetime	YES	CURRENT_TIMESTAMP
+pembatalan	diproses_pada	datetime	YES	NULL
+pembayaran	id_pembayaran	char(32)	NO	NULL
+pembayaran	id_pesanan	char(32)	NO	NULL
+pembayaran	metode	enum('QRIS','transfer_bank')	NO	NULL
+pembayaran	nominal	int	NO	NULL
+pembayaran	bukti_pembayaran	varchar(255)	YES	NULL
+pembayaran	status_pembayaran	enum('menunggu_verifikasi','berhasil','ditolak','kedaluwarsa')	NO	menunggu_verifikasi
+pembayaran	id_admin	char(32)	YES	NULL
+pembayaran	catatan_admin	text	YES	NULL
+pembayaran	dibuat_pada	datetime	YES	CURRENT_TIMESTAMP
+pembayaran	batas_pembayaran	datetime	NO	NULL
+pembayaran	dibayar_pada	datetime	YES	NULL
+pembayaran	diperbarui_pada	datetime	YES	CURRENT_TIMESTAMP
+pengambilan	id_pengambilan	char(32)	NO	NULL
+pengambilan	id_admin	char(32)	NO	NULL
+pengambilan	id_alokasi	char(32)	NO	NULL
+pengambilan	identitas_diperiksa	tinyint(1)	NO	NULL
+pengambilan	waktu_pengambilan	datetime	NO	NULL
+pengambilan	kondisi_keluar	enum('baik','rusak','perlu_perawatan')	NO	NULL
+pengambilan	catatan	text	YES	NULL
+pengembalian	id_pengembalian	char(32)	NO	NULL
+pengembalian	id_admin	char(32)	NO	NULL
+pengembalian	id_alokasi	char(32)	NO	NULL
+pengembalian	waktu_dikembalikan	datetime	NO	NULL
+pengembalian	kondisi_kembali	enum('baik','rusak','perlu_perawatan')	NO	NULL
+pengembalian	catatan_kondisi	text	YES	NULL
+pengembalian	jam_terlambat	int	NO	NULL
+pengembalian	tarif_per_jam	int	NO	NULL
+pengembalian	total_denda	int	NO	NULL
+pengembalian	status_denda	enum('belum_dibayar','dibayar','dibebaskan')	NO	NULL
+pengguna	id_pengguna	char(32)	NO	NULL
+pengguna	nama	varchar(50)	NO	NULL
+pengguna	email	varchar(80)	NO	NULL
+pengguna	no_telepon	varchar(20)	NO	NULL
+pengguna	password	varchar(100)	NO	NULL
+pengguna	peran	enum('penyewa','admin','superadmin')	NO	NULL
+pengguna	status_akun	enum('aktif','nonaktif')	NO	NULL
+pengguna	dibuat_pada	datetime	YES	CURRENT_TIMESTAMP
+pengguna	diperbarui_pada	datetime	YES	CURRENT_TIMESTAMP
+pesanan	id_pesanan	char(32)	NO	NULL
+pesanan	kode_pesanan	varchar(20)	NO	NULL
+pesanan	id_pengguna	char(32)	NO	NULL
+pesanan	tanggal_mulai	date	NO	NULL
+pesanan	tanggal_selesai	date	NO	NULL
+pesanan	durasi_hari	int	NO	NULL
+pesanan	status_pesanan	enum('menunggu_pembayaran','menunggu_persiapan','siap_diambil','sedang_disewa','menunggu_pembatalan','dibatalkan','selesai','kedaluwarsa')	NO	NULL
+pesanan	batas_pembayaran	datetime	NO	NULL
+pesanan	catatan	text	YES	NULL
+pesanan	dibuat_pada	datetime	YES	CURRENT_TIMESTAMP
+pesanan	diperbarui_pada	datetime	YES	CURRENT_TIMESTAMP
+refund	id_refund	char(32)	NO	NULL
+refund	id_pembatalan	char(32)	NO	NULL
+refund	id_pembayaran	char(32)	NO	NULL
+refund	nominal_dasar	int	NO	NULL
+refund	persentase_potongan	int	NO	NULL
+refund	nominal_potongan	int	NO	NULL
+refund	nominal_refund	int	NO	NULL
+refund	id_admin	char(32)	YES	NULL
+refund	status_refund	enum('menunggu','diproses','berhasil','gagal')	NO	NULL
+refund	diproses_pada	datetime	YES	NULL
+refund	dibuat_pada	datetime	YES	CURRENT_TIMESTAMP
+unit_barang	id_unit	char(32)	NO	NULL
+unit_barang	id_barang	char(32)	NO	NULL
+unit_barang	kode_unit	varchar(15)	NO	NULL
+unit_barang	kondisi	enum('baik','rusak','perlu_perawatan')	NO	NULL
+unit_barang	status_unit	enum('tersedia','disewa','perawatan','nonaktif')	NO	NULL
+unit_barang	catatan_kondisi	text	YES	NULL
+unit_barang	dibuat_oleh	char(32)	NO	NULL
+unit_barang	diperbarui_oleh	char(32)	NO	NULL
+unit_barang	dibuat_pada	datetime	YES	CURRENT_TIMESTAMP
+unit_barang	diperbarui_pada	datetime	YES	CURRENT_TIMESTAMP
+v_ketersediaan_unit	id_unit	char(32)	NO	NULL
+v_ketersediaan_unit	kode_unit	varchar(15)	NO	NULL
+v_ketersediaan_unit	nama_barang	varchar(40)	NO	NULL
+v_ketersediaan_unit	nama_kategori	varchar(30)	NO	NULL
+v_ketersediaan_unit	kondisi	enum('baik','rusak','perlu_perawatan')	NO	NULL
+v_ketersediaan_unit	status_unit	enum('tersedia','disewa','perawatan','nonaktif')	NO	NULL
+v_ketersediaan_unit	ketersediaan	varchar(14)	NO	
+v_ringkasan_pesanan	id_pesanan	char(32)	NO	NULL
+v_ringkasan_pesanan	kode_pesanan	varchar(20)	NO	NULL
+v_ringkasan_pesanan	nama_penyewa	varchar(50)	NO	NULL
+v_ringkasan_pesanan	tanggal_mulai	date	NO	NULL
+v_ringkasan_pesanan	tanggal_selesai	date	NO	NULL
+v_ringkasan_pesanan	durasi_hari	int	NO	NULL
+v_ringkasan_pesanan	status_pesanan	enum('menunggu_pembayaran','menunggu_persiapan','siap_diambil','sedang_disewa','menunggu_pembatalan','dibatalkan','selesai','kedaluwarsa')	NO	NULL
+v_ringkasan_pesanan	nama_barang	varchar(40)	NO	NULL
+v_ringkasan_pesanan	jumlah	int	NO	NULL
+v_ringkasan_pesanan	harga_harian	int	NO	NULL
+v_ringkasan_pesanan	subtotal	int	NO	NULL
+tabel	jumlah
+pengguna	15
+kategori	15
+barang	15
+unit_barang	29
+pesanan	33
+detail_pesanan	35
+alokasi_unit	20
+pembayaran	33
+pengambilan	15
+pengembalian	15
+pembatalan	15
+refund	15
+check_data	pelanggaran
+barang.harga_sewa_per_hari	0
+detail_pesanan.jumlah	0
+detail_pesanan.harga_harian	0
+pesanan.durasi_hari	0
+pesanan.tanggal_selesai	0
+pembayaran.nominal	0
+pengembalian.jam_terlambat	0
+pengembalian.total_denda	0
+refund.nominal_dasar	0
+refund.nominal_refund	0
+id_pesanan	kode_pesanan	id_pengguna	tanggal_mulai	tanggal_selesai	durasi_hari	status_pesanan	detail_count	alokasi_count	pembayaran_count
+761786635764aa55ef08fd33117a2d13	RN-261211-59D1C4	31036a8708cfebfd60c4c7650487147b	2026-12-12	2026-12-14	2	menunggu_persiapan	1	1	1
+89f5a3d2822a1130bd30ab642fa04087	RN-261211-6B6869	31036a8708cfebfd60c4c7650487147b	2026-12-12	2026-12-14	2	menunggu_persiapan	2	2	1
+e5d7f30d53e5af473b28a1c13711c973	RN-261204-4C2150	9fe62f35753d581c0dd9c297af7cf2f6	2026-12-05	2026-12-07	2	menunggu_persiapan	2	2	1
+edc8c83ef86b11f19a4184a938adbc69	UAS-SELESAI-014	31036a8708cfebfd60c4c7650487147b	2026-06-08	2026-06-11	3	selesai	1	1	1
+edc8d7d8f86b11f19a4184a938adbc69	UAS-SELESAI-001	31036a8708cfebfd60c4c7650487147b	2026-08-12	2026-08-15	3	selesai	1	1	1
+edc8d906f86b11f19a4184a938adbc69	UAS-SELESAI-015	9b9a964ac66769f4781e3de274a4fa51	2026-06-03	2026-06-06	3	selesai	1	1	1
+edc8d97df86b11f19a4184a938adbc69	UAS-SELESAI-002	9b9a964ac66769f4781e3de274a4fa51	2026-08-07	2026-08-10	3	selesai	1	1	1
+edc8d9e3f86b11f19a4184a938adbc69	UAS-SELESAI-003	9fe62f35753d581c0dd9c297af7cf2f6	2026-08-02	2026-08-05	3	selesai	1	1	1
+edc8da4ff86b11f19a4184a938adbc69	UAS-SELESAI-004	edb1311ff0e26b101897daca8aa08b1a	2026-07-28	2026-07-31	3	selesai	1	1	1
+edc8dab3f86b11f19a4184a938adbc69	UAS-SELESAI-005	edc4ec78f86b11f19a4184a938adbc69	2026-07-23	2026-07-26	3	selesai	1	1	1
+edc8db92f86b11f19a4184a938adbc69	UAS-SELESAI-006	edc4f157f86b11f19a4184a938adbc69	2026-07-18	2026-07-21	3	selesai	1	1	1
+edc8dc05f86b11f19a4184a938adbc69	UAS-SELESAI-007	edc4f1b7f86b11f19a4184a938adbc69	2026-07-13	2026-07-16	3	selesai	1	1	1
+edc8dc6ef86b11f19a4184a938adbc69	UAS-SELESAI-008	edc4f1e3f86b11f19a4184a938adbc69	2026-07-08	2026-07-11	3	selesai	1	1	1
+edc8dcd3f86b11f19a4184a938adbc69	UAS-SELESAI-009	edc4f209f86b11f19a4184a938adbc69	2026-07-03	2026-07-06	3	selesai	1	1	1
+edc8dd32f86b11f19a4184a938adbc69	UAS-SELESAI-010	edc4f22df86b11f19a4184a938adbc69	2026-06-28	2026-07-01	3	selesai	1	1	1
+edc8dd99f86b11f19a4184a938adbc69	UAS-SELESAI-011	edc4f24ff86b11f19a4184a938adbc69	2026-06-23	2026-06-26	3	selesai	1	1	1
+edc8ddfef86b11f19a4184a938adbc69	UAS-SELESAI-012	edc4f271f86b11f19a4184a938adbc69	2026-06-18	2026-06-21	3	selesai	1	1	1
+edc8de61f86b11f19a4184a938adbc69	UAS-SELESAI-013	efe72e739ae1a97c694b284900bd655d	2026-06-13	2026-06-16	3	selesai	1	1	1
+edc9519ff86b11f19a4184a938adbc69	UAS-BATAL-009	31036a8708cfebfd60c4c7650487147b	2027-01-22	2027-01-25	3	dibatalkan	1	0	1
+edc958bef86b11f19a4184a938adbc69	UAS-BATAL-010	9b9a964ac66769f4781e3de274a4fa51	2027-01-24	2027-01-27	3	dibatalkan	1	0	1
+edc959caf86b11f19a4184a938adbc69	UAS-BATAL-011	9fe62f35753d581c0dd9c297af7cf2f6	2027-01-26	2027-01-29	3	dibatalkan	1	0	1
+edc95a53f86b11f19a4184a938adbc69	UAS-BATAL-012	edb1311ff0e26b101897daca8aa08b1a	2027-01-28	2027-01-31	3	dibatalkan	1	0	1
+edc95ae6f86b11f19a4184a938adbc69	UAS-BATAL-013	edc4ec78f86b11f19a4184a938adbc69	2027-01-30	2027-02-02	3	dibatalkan	1	0	1
+edc95b6df86b11f19a4184a938adbc69	UAS-BATAL-014	edc4f157f86b11f19a4184a938adbc69	2027-02-01	2027-02-04	3	dibatalkan	1	0	1
+edc95bfef86b11f19a4184a938adbc69	UAS-BATAL-001	edc4f157f86b11f19a4184a938adbc69	2027-01-06	2027-01-09	3	dibatalkan	1	0	1
+edc95c96f86b11f19a4184a938adbc69	UAS-BATAL-015	edc4f1b7f86b11f19a4184a938adbc69	2027-02-03	2027-02-06	3	dibatalkan	1	0	1
+edc95d24f86b11f19a4184a938adbc69	UAS-BATAL-002	edc4f1b7f86b11f19a4184a938adbc69	2027-01-08	2027-01-11	3	dibatalkan	1	0	1
+edc95dbaf86b11f19a4184a938adbc69	UAS-BATAL-003	edc4f1e3f86b11f19a4184a938adbc69	2027-01-10	2027-01-13	3	dibatalkan	1	0	1
+edc95e49f86b11f19a4184a938adbc69	UAS-BATAL-004	edc4f209f86b11f19a4184a938adbc69	2027-01-12	2027-01-15	3	dibatalkan	1	0	1
+edc95ed7f86b11f19a4184a938adbc69	UAS-BATAL-005	edc4f22df86b11f19a4184a938adbc69	2027-01-14	2027-01-17	3	dibatalkan	1	0	1
+edc95f59f86b11f19a4184a938adbc69	UAS-BATAL-006	edc4f24ff86b11f19a4184a938adbc69	2027-01-16	2027-01-19	3	dibatalkan	1	0	1
+edc95fd5f86b11f19a4184a938adbc69	UAS-BATAL-007	edc4f271f86b11f19a4184a938adbc69	2027-01-18	2027-01-21	3	dibatalkan	1	0	1
+edc96060f86b11f19a4184a938adbc69	UAS-BATAL-008	efe72e739ae1a97c694b284900bd655d	2027-01-20	2027-01-23	3	dibatalkan	1	0	1
+id_alokasi	status_alokasi	id_unit	id_pesanan	status_unit	id_pengambilan	id_pengembalian
+967f86439355432f1bf9f08882593fe0	ditahan	bde1db128b3edad0e768525c8bb10f4d	89f5a3d2822a1130bd30ab642fa04087	tersedia	NULL	NULL
+9b92b9c4d922353509a19f0b078c2158	ditahan	f94c84cc40acb05095f9361fc7342ae4	89f5a3d2822a1130bd30ab642fa04087	tersedia	NULL	NULL
+a1d0580ae96e341350dca256aac66fe0	ditahan	bde1db128b3edad0e768525c8bb10f4d	e5d7f30d53e5af473b28a1c13711c973	tersedia	NULL	NULL
+a895aec104d4f5a35f7b83e8b6dec4b7	ditahan	c9d3057ba8633b0ff53d5ea4a0935bb0	761786635764aa55ef08fd33117a2d13	tersedia	NULL	NULL
+af2f5f194a2d9041df8724bc91f597c0	ditahan	c9d3057ba8633b0ff53d5ea4a0935bb0	e5d7f30d53e5af473b28a1c13711c973	tersedia	NULL	NULL
+edc8c8abf86b11f19a4184a938adbc69	selesai	edc700e9f86b11f19a4184a938adbc69	edc8c83ef86b11f19a4184a938adbc69	tersedia	edc8c8b9f86b11f19a4184a938adbc69	edc8c8c3f86b11f19a4184a938adbc69
+edc8d819f86b11f19a4184a938adbc69	selesai	edc6f87af86b11f19a4184a938adbc69	edc8d7d8f86b11f19a4184a938adbc69	tersedia	edc8d828f86b11f19a4184a938adbc69	edc8d82ff86b11f19a4184a938adbc69
+edc8d91bf86b11f19a4184a938adbc69	selesai	edc70131f86b11f19a4184a938adbc69	edc8d906f86b11f19a4184a938adbc69	tersedia	edc8d921f86b11f19a4184a938adbc69	edc8d928f86b11f19a4184a938adbc69
+edc8d991f86b11f19a4184a938adbc69	selesai	edc6fce0f86b11f19a4184a938adbc69	edc8d97df86b11f19a4184a938adbc69	tersedia	edc8d998f86b11f19a4184a938adbc69	edc8d99ef86b11f19a4184a938adbc69
+edc8d9f8f86b11f19a4184a938adbc69	selesai	edc6fda3f86b11f19a4184a938adbc69	edc8d9e3f86b11f19a4184a938adbc69	tersedia	edc8d9fef86b11f19a4184a938adbc69	edc8da04f86b11f19a4184a938adbc69
+edc8da64f86b11f19a4184a938adbc69	selesai	edc6fe02f86b11f19a4184a938adbc69	edc8da4ff86b11f19a4184a938adbc69	tersedia	edc8da6af86b11f19a4184a938adbc69	edc8da71f86b11f19a4184a938adbc69
+edc8dae7f86b11f19a4184a938adbc69	selesai	edc6fe54f86b11f19a4184a938adbc69	edc8dab3f86b11f19a4184a938adbc69	tersedia	edc8daf7f86b11f19a4184a938adbc69	edc8db05f86b11f19a4184a938adbc69
+edc8dba8f86b11f19a4184a938adbc69	selesai	edc6fe9ff86b11f19a4184a938adbc69	edc8db92f86b11f19a4184a938adbc69	tersedia	edc8dbaef86b11f19a4184a938adbc69	edc8dbb5f86b11f19a4184a938adbc69
+edc8dc19f86b11f19a4184a938adbc69	selesai	edc6fef0f86b11f19a4184a938adbc69	edc8dc05f86b11f19a4184a938adbc69	tersedia	edc8dc1ff86b11f19a4184a938adbc69	edc8dc26f86b11f19a4184a938adbc69
+edc8dc82f86b11f19a4184a938adbc69	selesai	edc6ff37f86b11f19a4184a938adbc69	edc8dc6ef86b11f19a4184a938adbc69	tersedia	edc8dc88f86b11f19a4184a938adbc69	edc8dc8ef86b11f19a4184a938adbc69
+edc8dce8f86b11f19a4184a938adbc69	selesai	edc6ff7ff86b11f19a4184a938adbc69	edc8dcd3f86b11f19a4184a938adbc69	tersedia	edc8dceef86b11f19a4184a938adbc69	edc8dcf4f86b11f19a4184a938adbc69
+edc8dd47f86b11f19a4184a938adbc69	selesai	edc6ffc8f86b11f19a4184a938adbc69	edc8dd32f86b11f19a4184a938adbc69	tersedia	edc8dd4df86b11f19a4184a938adbc69	edc8dd53f86b11f19a4184a938adbc69
+edc8ddadf86b11f19a4184a938adbc69	selesai	edc70010f86b11f19a4184a938adbc69	edc8dd99f86b11f19a4184a938adbc69	tersedia	edc8ddb3f86b11f19a4184a938adbc69	edc8ddb9f86b11f19a4184a938adbc69
+edc8de12f86b11f19a4184a938adbc69	selesai	edc70058f86b11f19a4184a938adbc69	edc8ddfef86b11f19a4184a938adbc69	tersedia	edc8de18f86b11f19a4184a938adbc69	edc8de1ef86b11f19a4184a938adbc69
+edc8de77f86b11f19a4184a938adbc69	selesai	edc700a1f86b11f19a4184a938adbc69	edc8de61f86b11f19a4184a938adbc69	tersedia	edc8de7df86b11f19a4184a938adbc69	edc8de83f86b11f19a4184a938adbc69
+id_pembayaran	id_pesanan	metode	nominal	status_pembayaran	id_admin
+b733cf1747a906223e3cc17c68ea244f	761786635764aa55ef08fd33117a2d13	QRIS	70000	berhasil	4401468c6230748fa67796c01c45c9e1
+d46c6c0ebc5dec6d94855974aafd569f	e5d7f30d53e5af473b28a1c13711c973	QRIS	110000	berhasil	4401468c6230748fa67796c01c45c9e1
+edc8c89bf86b11f19a4184a938adbc69	edc8c83ef86b11f19a4184a938adbc69	QRIS	30000	berhasil	4401468c6230748fa67796c01c45c9e1
+edc8d80df86b11f19a4184a938adbc69	edc8d7d8f86b11f19a4184a938adbc69	transfer_bank	15000	berhasil	4401468c6230748fa67796c01c45c9e1
+edc8d915f86b11f19a4184a938adbc69	edc8d906f86b11f19a4184a938adbc69	transfer_bank	60000	berhasil	4401468c6230748fa67796c01c45c9e1
+edc8d98bf86b11f19a4184a938adbc69	edc8d97df86b11f19a4184a938adbc69	QRIS	30000	berhasil	4401468c6230748fa67796c01c45c9e1
+edc8d9f2f86b11f19a4184a938adbc69	edc8d9e3f86b11f19a4184a938adbc69	transfer_bank	15000	berhasil	4401468c6230748fa67796c01c45c9e1
+edc8da5ef86b11f19a4184a938adbc69	edc8da4ff86b11f19a4184a938adbc69	QRIS	45000	berhasil	4401468c6230748fa67796c01c45c9e1
+edc8dad5f86b11f19a4184a938adbc69	edc8dab3f86b11f19a4184a938adbc69	transfer_bank	21000	berhasil	4401468c6230748fa67796c01c45c9e1
+edc8dba2f86b11f19a4184a938adbc69	edc8db92f86b11f19a4184a938adbc69	QRIS	75000	berhasil	4401468c6230748fa67796c01c45c9e1
+edc8dc13f86b11f19a4184a938adbc69	edc8dc05f86b11f19a4184a938adbc69	transfer_bank	105000	berhasil	4401468c6230748fa67796c01c45c9e1
+edc8dc7cf86b11f19a4184a938adbc69	edc8dc6ef86b11f19a4184a938adbc69	QRIS	15000	berhasil	4401468c6230748fa67796c01c45c9e1
+edc8dce2f86b11f19a4184a938adbc69	edc8dcd3f86b11f19a4184a938adbc69	transfer_bank	75000	berhasil	4401468c6230748fa67796c01c45c9e1
+edc8dd41f86b11f19a4184a938adbc69	edc8dd32f86b11f19a4184a938adbc69	QRIS	30000	berhasil	4401468c6230748fa67796c01c45c9e1
+edc8dda7f86b11f19a4184a938adbc69	edc8dd99f86b11f19a4184a938adbc69	transfer_bank	21000	berhasil	4401468c6230748fa67796c01c45c9e1
+edc8de0cf86b11f19a4184a938adbc69	edc8ddfef86b11f19a4184a938adbc69	QRIS	21000	berhasil	4401468c6230748fa67796c01c45c9e1
+edc8de70f86b11f19a4184a938adbc69	edc8de61f86b11f19a4184a938adbc69	transfer_bank	30000	berhasil	4401468c6230748fa67796c01c45c9e1
+edc951e7f86b11f19a4184a938adbc69	edc9519ff86b11f19a4184a938adbc69	transfer_bank	75000	berhasil	4401468c6230748fa67796c01c45c9e1
+edc958ecf86b11f19a4184a938adbc69	edc958bef86b11f19a4184a938adbc69	QRIS	30000	berhasil	4401468c6230748fa67796c01c45c9e1
+edc959e2f86b11f19a4184a938adbc69	edc959caf86b11f19a4184a938adbc69	transfer_bank	21000	berhasil	4401468c6230748fa67796c01c45c9e1
+edc95a6ef86b11f19a4184a938adbc69	edc95a53f86b11f19a4184a938adbc69	QRIS	21000	berhasil	4401468c6230748fa67796c01c45c9e1
+edc95afef86b11f19a4184a938adbc69	edc95ae6f86b11f19a4184a938adbc69	transfer_bank	30000	berhasil	4401468c6230748fa67796c01c45c9e1
+edc95b87f86b11f19a4184a938adbc69	edc95b6df86b11f19a4184a938adbc69	QRIS	30000	berhasil	4401468c6230748fa67796c01c45c9e1
+edc95c1af86b11f19a4184a938adbc69	edc95bfef86b11f19a4184a938adbc69	transfer_bank	15000	berhasil	4401468c6230748fa67796c01c45c9e1
+edc95cb0f86b11f19a4184a938adbc69	edc95c96f86b11f19a4184a938adbc69	transfer_bank	60000	berhasil	4401468c6230748fa67796c01c45c9e1
+edc95d40f86b11f19a4184a938adbc69	edc95d24f86b11f19a4184a938adbc69	QRIS	30000	berhasil	4401468c6230748fa67796c01c45c9e1
+edc95dd6f86b11f19a4184a938adbc69	edc95dbaf86b11f19a4184a938adbc69	transfer_bank	15000	berhasil	4401468c6230748fa67796c01c45c9e1
+edc95e65f86b11f19a4184a938adbc69	edc95e49f86b11f19a4184a938adbc69	QRIS	45000	berhasil	4401468c6230748fa67796c01c45c9e1
+edc95ef1f86b11f19a4184a938adbc69	edc95ed7f86b11f19a4184a938adbc69	transfer_bank	21000	berhasil	4401468c6230748fa67796c01c45c9e1
+edc95f6ff86b11f19a4184a938adbc69	edc95f59f86b11f19a4184a938adbc69	QRIS	75000	berhasil	4401468c6230748fa67796c01c45c9e1
+edc95feff86b11f19a4184a938adbc69	edc95fd5f86b11f19a4184a938adbc69	transfer_bank	105000	berhasil	4401468c6230748fa67796c01c45c9e1
+edc9607af86b11f19a4184a938adbc69	edc96060f86b11f19a4184a938adbc69	QRIS	15000	berhasil	4401468c6230748fa67796c01c45c9e1
+f0933a6d94ca5ebc3008bb558ef4ba7a	89f5a3d2822a1130bd30ab642fa04087	QRIS	90000	berhasil	4401468c6230748fa67796c01c45c9e1
+id_pengguna	nama	email	no_telepon	peran	status_akun
+31036a8708cfebfd60c4c7650487147b	Safira putri	safiraputri21297@gmail.com	0853563116753	penyewa	aktif
+4401468c6230748fa67796c01c45c9e1	Admin Operasional	admin@ranaya.id	081100000002	admin	aktif
+9b9a964ac66769f4781e3de274a4fa51	jauza	jauza123@gmail.com	0821752026216	penyewa	aktif
+9fe62f35753d581c0dd9c297af7cf2f6	arief	arief123@gmail.com	087822983448	penyewa	aktif
+af382cf60c670e5b2b57e9fbd054d9f2	Superadmin Ranaya	superadmin@ranaya.id	081100000001	superadmin	aktif
+edb1311ff0e26b101897daca8aa08b1a	hadi	hadi123@gmail.com	082175202615	penyewa	aktif
+edc4ec78f86b11f19a4184a938adbc69	Penyewa UAS 01	penyewa.uas.01@ranaya.test	089600000001	penyewa	aktif
+edc4f157f86b11f19a4184a938adbc69	Penyewa UAS 02	penyewa.uas.02@ranaya.test	089600000002	penyewa	aktif
+edc4f1b7f86b11f19a4184a938adbc69	Penyewa UAS 03	penyewa.uas.03@ranaya.test	089600000003	penyewa	aktif
+edc4f1e3f86b11f19a4184a938adbc69	Penyewa UAS 04	penyewa.uas.04@ranaya.test	089600000004	penyewa	aktif
+edc4f209f86b11f19a4184a938adbc69	Penyewa UAS 05	penyewa.uas.05@ranaya.test	089600000005	penyewa	aktif
+edc4f22df86b11f19a4184a938adbc69	Penyewa UAS 06	penyewa.uas.06@ranaya.test	089600000006	penyewa	aktif
+edc4f24ff86b11f19a4184a938adbc69	Penyewa UAS 07	penyewa.uas.07@ranaya.test	089600000007	penyewa	aktif
+edc4f271f86b11f19a4184a938adbc69	Penyewa UAS 08	penyewa.uas.08@ranaya.test	089600000008	penyewa	aktif
+efe72e739ae1a97c694b284900bd655d	hadi	iztihadi543@gmail.com	087822983447	penyewa	aktif
+id_kategori	nama_kategori
+edc5d476f86b11f19a4184a938adbc69	Kategori UAS 08
+edc5d94cf86b11f19a4184a938adbc69	Kategori UAS 09
+edc5d9ecf86b11f19a4184a938adbc69	Kategori UAS 10
+edc5da42f86b11f19a4184a938adbc69	Kategori UAS 11
+edc5da8df86b11f19a4184a938adbc69	Kategori UAS 12
+edc5dadef86b11f19a4184a938adbc69	Kategori UAS 13
+edc5db2bf86b11f19a4184a938adbc69	Kategori UAS 14
+edc5db70f86b11f19a4184a938adbc69	Kategori UAS 15
+c7195667e2bd1b19b0ef239f3b518ee7	Penerangan
+8ba9096e57021fc722c85a12ba303fc8	Peralatan Masak
+bb754a5c272cd7d2aa4c00518e88e964	Peralatan Tidur
+357059c47bfed6ba1bbffad5a721611b	Perlengkapan Camp
+49e3681456e86ffa2d218089d00c9b1c	Tas Carrier
+282ac44f9022c8f03293c2ac3771a521	Tenda & Shelter
+31c459ff124be6e875c310c7c7e6addc	Trekking
+id_barang	id_kategori	nama_barang	harga_sewa_per_hari	foto
+f892d49b7e8adc3f6c555913b5e6c78b	49e3681456e86ffa2d218089d00c9b1c	Carrier 38L	20000	uploads/barang/carrier-38l.jpeg
+cd1831658c485a7d1146898bb8536d59	282ac44f9022c8f03293c2ac3771a521	Flysheet / shelter	10000	uploads/barang/flysheet-shelter.jpeg
+3f3675d5f20dbd8f21377ee090c538fd	c7195667e2bd1b19b0ef239f3b518ee7	Headlamp	5000	uploads/barang/headlamp.jpeg
+6ccfdb4586b8d54593e6c556f5592621	357059c47bfed6ba1bbffad5a721611b	jas hujan	7000	uploads/barang/8ae2b130d4a033b313e2fb89.jpg
+ce5a5e89a2041ca2e2b62c6321550277	357059c47bfed6ba1bbffad5a721611b	jas hujan	7000	uploads/barang/1776db8e32021fe8dd13a400.jpg
+718561b4648285fe0f0c06f4ca73b5bf	bb754a5c272cd7d2aa4c00518e88e964	Kasur angin	25000	uploads/barang/kasur-angin.jpeg
+42e864b9aa8633b82f31c6bc374f554a	8ba9096e57021fc722c85a12ba303fc8	Kompor portable windproof	15000	uploads/barang/kompor-windproof.jpeg
+312cf242d6d62286a2a2e2ec7616b680	357059c47bfed6ba1bbffad5a721611b	Kursi lipat camping	10000	uploads/barang/kursi-lipat.jpeg
+21bc18e5cc48d164ac48094707020bd5	c7195667e2bd1b19b0ef239f3b518ee7	Lentera camping	5000	uploads/barang/lentera-camping.jpeg
+841a0cb8944d4471b5732e672887d354	bb754a5c272cd7d2aa4c00518e88e964	Matras camping gulung	5000	uploads/barang/matras-gulung.jpeg
+d7e68b78a9df7a922622d89b3bf79b0a	bb754a5c272cd7d2aa4c00518e88e964	Matras foil aluminium	7000	uploads/barang/matras-foil.jpeg
+ca26c26dc0ce0cf5ee2ecb8b0218eb11	31c459ff124be6e875c310c7c7e6addc	Sepatu trekking	25000	uploads/barang/sepatu-trekking.jpeg
+e9c3880f86f2e4b9ccec591689cd7c88	bb754a5c272cd7d2aa4c00518e88e964	Sleeping bag	10000	uploads/barang/sleeping-bag.jpeg
+721fc19505d695341dd4fe85eb97293e	282ac44f9022c8f03293c2ac3771a521	Tenda dome	35000	uploads/barang/tenda-dome.jpeg
+e35ef0b2c6e2e26fad7189166dc13a7e	31c459ff124be6e875c310c7c7e6addc	Trekking pole	10000	uploads/barang/trekking-pole.jpeg
+id_unit	id_barang	kode_unit	kondisi	status_unit
+bde1db128b3edad0e768525c8bb10f4d	f892d49b7e8adc3f6c555913b5e6c78b	CAR-0001	baik	tersedia
+4a1230f8d297fc9ae147c56e50191282	cd1831658c485a7d1146898bb8536d59	FLY-0001	baik	tersedia
+d6c598f0dd19ddd5661f4c878c7006e5	3f3675d5f20dbd8f21377ee090c538fd	HDP-0001	baik	tersedia
+903a6cf79a98876aa423aa2adf41920f	718561b4648285fe0f0c06f4ca73b5bf	KAS-0001	baik	tersedia
+7c6a5f8f3e3a9493fcf6bd2a8d32dbc1	42e864b9aa8633b82f31c6bc374f554a	KMP-0001	baik	tersedia
+e52a3e1e0aff172d89fe573de004bd49	312cf242d6d62286a2a2e2ec7616b680	KRS-0001	baik	tersedia
+5e0fce5fbfc5ad7d4d5e48d8d0564627	21bc18e5cc48d164ac48094707020bd5	LNT-0001	baik	tersedia
+67a0424f7bb6b84d934533fbee1b3b0d	d7e68b78a9df7a922622d89b3bf79b0a	MTF-0001	baik	tersedia
+3629f5aeab8e9c046523228ca4aaf1b9	841a0cb8944d4471b5732e672887d354	MTG-0001	baik	tersedia
+a6247a404a48ff9d453804457616a513	e9c3880f86f2e4b9ccec591689cd7c88	SBG-0001	baik	tersedia
+f94c84cc40acb05095f9361fc7342ae4	ca26c26dc0ce0cf5ee2ecb8b0218eb11	SPT-0001	baik	tersedia
+c9d3057ba8633b0ff53d5ea4a0935bb0	721fc19505d695341dd4fe85eb97293e	TND-0001	baik	tersedia
+5b39323d6ccedf9060712d46a3df46d4	e35ef0b2c6e2e26fad7189166dc13a7e	TPK-0001	baik	tersedia
+edc6f87af86b11f19a4184a938adbc69	21bc18e5cc48d164ac48094707020bd5	UAS-0001	baik	tersedia
+edc6fce0f86b11f19a4184a938adbc69	312cf242d6d62286a2a2e2ec7616b680	UAS-0002	baik	tersedia
+edc6fda3f86b11f19a4184a938adbc69	3f3675d5f20dbd8f21377ee090c538fd	UAS-0003	baik	tersedia
+edc6fe02f86b11f19a4184a938adbc69	42e864b9aa8633b82f31c6bc374f554a	UAS-0004	baik	tersedia
+edc6fe54f86b11f19a4184a938adbc69	6ccfdb4586b8d54593e6c556f5592621	UAS-0005	baik	tersedia
+edc6fe9ff86b11f19a4184a938adbc69	718561b4648285fe0f0c06f4ca73b5bf	UAS-0006	baik	tersedia
+edc6fef0f86b11f19a4184a938adbc69	721fc19505d695341dd4fe85eb97293e	UAS-0007	baik	tersedia
+edc6ff37f86b11f19a4184a938adbc69	841a0cb8944d4471b5732e672887d354	UAS-0008	baik	tersedia
+edc6ff7ff86b11f19a4184a938adbc69	ca26c26dc0ce0cf5ee2ecb8b0218eb11	UAS-0009	baik	tersedia
+edc6ffc8f86b11f19a4184a938adbc69	cd1831658c485a7d1146898bb8536d59	UAS-0010	baik	tersedia
+edc70010f86b11f19a4184a938adbc69	ce5a5e89a2041ca2e2b62c6321550277	UAS-0011	baik	tersedia
+edc70058f86b11f19a4184a938adbc69	d7e68b78a9df7a922622d89b3bf79b0a	UAS-0012	baik	tersedia
+edc700a1f86b11f19a4184a938adbc69	e35ef0b2c6e2e26fad7189166dc13a7e	UAS-0013	baik	tersedia
+edc700e9f86b11f19a4184a938adbc69	e9c3880f86f2e4b9ccec591689cd7c88	UAS-0014	baik	tersedia
+edc70131f86b11f19a4184a938adbc69	f892d49b7e8adc3f6c555913b5e6c78b	UAS-0015	baik	tersedia
+edc70177f86b11f19a4184a938adbc69	21bc18e5cc48d164ac48094707020bd5	UAS-0016	baik	perawatan

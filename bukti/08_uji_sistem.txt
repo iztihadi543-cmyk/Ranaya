@@ -1,0 +1,19 @@
+[PASS] Perhitungan durasi sewa (10 -> 13 = 3 hari)
+[PASS] Validasi durasi negatif ditolak
+[PASS] Tepat waktu jam 21:00 = 0 jam terlambat
+[PASS] Terlambat 1 jam 10 menit dibulatkan ke atas = 2 jam
+[PASS] Tarif denda Rp10.000/jam/unit = Rp20.000 untuk 2 jam
+[PASS] Akun uji admin & penyewa berhasil dibuat
+[PASS] Unit perlu_perawatan tidak dihitung tersedia (hanya 1 unit baik)
+[PASS] Total pesanan multi-item dihitung akurat (Rp195.000)
+[PASS] Setelah pembayaran diverifikasi, stok Tenda periode tsb menjadi 0
+[PASS] Konflik alokasi ganda saat verifikasi pembayaran dicegah
+[PASS] Alokasi fisik dibuat untuk kedua jenis barang (2 unit)
+[PASS] Unit dikembalikan rusak otomatis berstatus perawatan
+[PASS] Unit rusak tidak ditawarkan kembali sebagai unit tersedia
+[PASS] Unit dikembalikan baik kembali tersedia
+[PASS] Potongan refund 20% dari Rp45.000 = Rp9.000, refund Rp36.000
+[PASS] Alokasi dilepaskan kembali setelah pembatalan disetujui
+[PASS] Pesanan melewati batas 15 menit otomatis kedaluwarsa
+
+Ringkasan uji integrasi DB: 17 lulus, 0 gagal.
